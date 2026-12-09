@@ -1,0 +1,315 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>ELP: пересчёт</title><style>body{font:16px/1.5 system-ui;margin:30px}table{border-collapse:collapse;font-size:12px}td,th{padding:6px;border:1px solid #ddd}pre{white-space:pre-wrap}</style><h1>ELP: текущий пересчёт компактных моделей</h1><p>Все числа ниже прочитаны из CSV этого запуска. R² относится к log среднего RT. Старое разбиение сохраняется; holdout уже использовался ранее. Сравнение исследовательское, причинные выводы не заявляются.</p><h2>Компактные модели</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>parameters</th>
+      <th>n</th>
+      <th>r2</th>
+      <th>adj_r2</th>
+      <th>cv_r2</th>
+      <th>cv_fold_sd</th>
+      <th>condition_number</th>
+      <th>frequency_neighbor_coefficient</th>
+      <th>frequency_neighbor_se_HC3</th>
+      <th>frequency_neighbor_p_HC3</th>
+      <th>reset_2_3_HC3_p</th>
+      <th>reset_2_3_family_p</th>
+      <th>bp_koenker_p</th>
+      <th>knownness_neighbor_coefficient</th>
+      <th>knownness_neighbor_se_HC3</th>
+      <th>knownness_neighbor_p_HC3</th>
+      <th>recommended</th>
+      <th>test_r2_log</th>
+      <th>test_mae_ms</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>core_8</td>
+      <td>8</td>
+      <td>22789</td>
+      <td>0.631493</td>
+      <td>0.63138</td>
+      <td>0.630002</td>
+      <td>0.0050941</td>
+      <td>15.8101</td>
+      <td>0.00680879</td>
+      <td>0.00126349</td>
+      <td>7.09017e-08</td>
+      <td>7.17484e-13</td>
+      <td>7.59608e-13</td>
+      <td>2.47108e-276</td>
+      <td>0.00207341</td>
+      <td>0.00376615</td>
+      <td>0.581951</td>
+      <td>False</td>
+      <td>0.636269</td>
+      <td>58.9982</td>
+    </tr>
+    <tr>
+      <td>frequency_only_interaction_9</td>
+      <td>9</td>
+      <td>22789</td>
+      <td>0.640644</td>
+      <td>0.640518</td>
+      <td>0.638979</td>
+      <td>0.00479592</td>
+      <td>40.0991</td>
+      <td>0.00163895</td>
+      <td>0.00102723</td>
+      <td>0.110599</td>
+      <td>1.01597e-09</td>
+      <td>1.20654e-09</td>
+      <td>3.44878e-273</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>False</td>
+      <td>0.646072</td>
+      <td>58.215</td>
+    </tr>
+    <tr>
+      <td>both_interactions_10</td>
+      <td>10</td>
+      <td>22789</td>
+      <td>0.640726</td>
+      <td>0.640584</td>
+      <td>0.639168</td>
+      <td>0.00482382</td>
+      <td>40.7528</td>
+      <td>-0.000157602</td>
+      <td>0.00129045</td>
+      <td>0.902797</td>
+      <td>3.63189e-12</td>
+      <td>4.22511e-12</td>
+      <td>1.46583e-273</td>
+      <td>0.00596143</td>
+      <td>0.00371354</td>
+      <td>0.108423</td>
+      <td>False</td>
+      <td>0.645533</td>
+      <td>58.2611</td>
+    </tr>
+    <tr>
+      <td>quadratic_14</td>
+      <td>14</td>
+      <td>22789</td>
+      <td>0.657979</td>
+      <td>0.657784</td>
+      <td>0.655548</td>
+      <td>0.00774539</td>
+      <td>186.921</td>
+      <td>0.00430672</td>
+      <td>0.00132029</td>
+      <td>0.00110646</td>
+      <td>3.41098e-19</td>
+      <td>2.53483e-19</td>
+      <td>2.79383e-253</td>
+      <td>0.0110901</td>
+      <td>0.0029058</td>
+      <td>0.000135342</td>
+      <td>True</td>
+      <td>0.665146</td>
+      <td>56.6321</td>
+    </tr>
+    <tr>
+      <td>cubic_knownness_15</td>
+      <td>15</td>
+      <td>22789</td>
+      <td>0.658361</td>
+      <td>0.65815</td>
+      <td>0.655785</td>
+      <td>0.00793027</td>
+      <td>187.184</td>
+      <td>0.00471091</td>
+      <td>0.00131977</td>
+      <td>0.000357671</td>
+      <td>2.13542e-15</td>
+      <td>1.52291e-15</td>
+      <td>1.7876e-275</td>
+      <td>0.0104612</td>
+      <td>0.00285471</td>
+      <td>0.000247792</td>
+      <td>False</td>
+      <td>0.665787</td>
+      <td>56.5918</td>
+    </tr>
+    <tr>
+      <td>log_neighbors_15</td>
+      <td>15</td>
+      <td>22789</td>
+      <td>0.658707</td>
+      <td>0.658497</td>
+      <td>0.65623</td>
+      <td>0.00824746</td>
+      <td>187.463</td>
+      <td>0.00552646</td>
+      <td>0.00119967</td>
+      <td>4.09244e-06</td>
+      <td>3.64469e-14</td>
+      <td>2.53877e-14</td>
+      <td>8.22236e-278</td>
+      <td>0.00789588</td>
+      <td>0.00250527</td>
+      <td>0.00162317</td>
+      <td>False</td>
+      <td>0.665533</td>
+      <td>56.5944</td>
+    </tr>
+  </tbody>
+</table><h2>Источники частотности на одинаковых словах</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>parameters</th>
+      <th>n</th>
+      <th>r2</th>
+      <th>cv_r2</th>
+      <th>cv_fold_sd</th>
+      <th>test_r2_log</th>
+      <th>test_mae_ms</th>
+      <th>reset_2_3_HC3_p</th>
+      <th>reset_2_3_family_p</th>
+      <th>frequency_neighbor_coefficient</th>
+      <th>frequency_neighbor_se_HC3</th>
+      <th>frequency_neighbor_p_HC3</th>
+      <th>knownness_neighbor_coefficient</th>
+      <th>knownness_neighbor_se_HC3</th>
+      <th>knownness_neighbor_p_HC3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SUBTLEX_with_CD</td>
+      <td>14</td>
+      <td>22735</td>
+      <td>0.657677</td>
+      <td>0.655316</td>
+      <td>0.0112874</td>
+      <td>0.663504</td>
+      <td>56.6107</td>
+      <td>2.35733e-19</td>
+      <td>1.75093e-19</td>
+      <td>0.00441638</td>
+      <td>0.00132166</td>
+      <td>0.000833119</td>
+      <td>0.0108826</td>
+      <td>0.00290317</td>
+      <td>0.000177876</td>
+    </tr>
+    <tr>
+      <td>wordfreq_with_CD</td>
+      <td>14</td>
+      <td>22735</td>
+      <td>0.663474</td>
+      <td>0.661177</td>
+      <td>0.0122243</td>
+      <td>0.66885</td>
+      <td>56.1349</td>
+      <td>2.44003e-21</td>
+      <td>1.47507e-21</td>
+      <td>0.0071774</td>
+      <td>0.00143529</td>
+      <td>5.71307e-07</td>
+      <td>0.00539709</td>
+      <td>0.00297395</td>
+      <td>0.0695559</td>
+    </tr>
+    <tr>
+      <td>SUBTLEX_without_CD</td>
+      <td>13</td>
+      <td>22735</td>
+      <td>0.655953</td>
+      <td>0.653811</td>
+      <td>0.0116729</td>
+      <td>0.660942</td>
+      <td>56.812</td>
+      <td>7.33189e-27</td>
+      <td>5.81883e-27</td>
+      <td>0.00575156</td>
+      <td>0.00135842</td>
+      <td>2.2955e-05</td>
+      <td>0.00838278</td>
+      <td>0.00291713</td>
+      <td>0.00405773</td>
+    </tr>
+    <tr>
+      <td>wordfreq_without_CD</td>
+      <td>13</td>
+      <td>22735</td>
+      <td>0.662956</td>
+      <td>0.660802</td>
+      <td>0.0122669</td>
+      <td>0.668047</td>
+      <td>56.2565</td>
+      <td>1.01631e-24</td>
+      <td>5.72933e-25</td>
+      <td>0.00744056</td>
+      <td>0.00144726</td>
+      <td>2.73078e-07</td>
+      <td>0.00509946</td>
+      <td>0.00298689</td>
+      <td>0.0877698</td>
+    </tr>
+  </tbody>
+</table><h2>Покрытие wordfreq</h2><pre>{
+  &quot;wordfreq_version&quot;: &quot;3.1.1&quot;,
+  &quot;input_n&quot;: 22789,
+  &quot;matched_n&quot;: 22735,
+  &quot;excluded_n&quot;: 54,
+  &quot;lookup&quot;: &quot;wordfreq en large; alphabetic single tokens; casefold; exact entry required and probability &gt;0.&quot;,
+  &quot;scale&quot;: &quot;wf_f = zipf_frequency - 3 = log10(frequency per million). Same scale as log10(SUBTLWF). Zero/unknown sentinel is excluded, not treated as an observed frequency.&quot;,
+  &quot;frequency_correlation&quot;: 0.8761947699009861,
+  &quot;subtlex_frequency_cd_correlation&quot;: 0.9880767657653019,
+  &quot;wordfreq_frequency_cd_correlation&quot;: 0.8747782707174179,
+  &quot;sources&quot;: &quot;https://github.com/rspeer/wordfreq ; mixed sources include SUBTLEX, so not an entirely independent corpus.&quot;,
+  &quot;input_sha256&quot;: &quot;cdbe13e73852af64ce915c10002c18e2e92836644d74a6e85a93d70921baf4fe&quot;,
+  &quot;train_n&quot;: 18198,
+  &quot;test_n&quot;: 4537
+}</pre><p>Отклонение RESET означает оставшуюся ошибку формы, а не исправляется одной заменой ковариационной матрицы. Значимость взаимодействия зависит от спецификации и источника частотности.</p><h2>Проверки по индивидуальным ответам</h2><h3>elp_simple</h3><pre>{
+  &quot;model&quot;: &quot;subject-session FE, trial position, word covariates&quot;,
+  &quot;formula&quot;: &quot;y ~ f+l+aoa+p+n+dist+cd+f:n+p:n+I(f**2)+I(l**2)+I(aoa**2)+I(p**2)&quot;,
+  &quot;term&quot;: &quot;f:n&quot;,
+  &quot;n&quot;: 644770,
+  &quot;subjects&quot;: 814,
+  &quot;words&quot;: 22789,
+  &quot;fixed_effect_groups&quot;: 1628,
+  &quot;coefficient&quot;: 0.0029677943655776833,
+  &quot;se_two_way&quot;: 0.0010875358632950612,
+  &quot;p_two_way&quot;: 0.006491533742080087,
+  &quot;ci_low&quot;: 0.0008330852467209695,
+  &quot;ci_high&quot;: 0.005102503484434397,
+  &quot;se_subject_only&quot;: 0.0007475515068769675,
+  &quot;se_word_only&quot;: 0.0010598364019824148,
+  &quot;within_r2&quot;: 0.19376133104131044,
+  &quot;df_inference&quot;: 813,
+  &quot;note&quot;: &quot;Outcome is individual log RT, not log of word mean RT. R2 is trial-level within FE and is not comparable with word-level R2. Subject file is the identifier; documented duplicate/questionable files excluded. Two-way inclusion-exclusion covariance, subject-session FE degrees of freedom included.&quot;,
+  &quot;knownness_neighbor_coefficient&quot;: 0.008922648556294452,
+  &quot;knownness_neighbor_se_two_way&quot;: 0.002448426252448724,
+  &quot;knownness_neighbor_p_two_way&quot;: 0.0002852143244867072,
+  &quot;knownness_neighbor_ci_low&quot;: 0.00411666649689417,
+  &quot;knownness_neighbor_ci_high&quot;: 0.013728630615694733
+}</pre><h3>elp_wordfreq</h3><pre>{
+  &quot;model&quot;: &quot;subject-session FE, trial position, word covariates&quot;,
+  &quot;formula&quot;: &quot;y ~ f+l+aoa+p+n+dist+cd+f:n+p:n+I(f**2)+I(l**2)+I(aoa**2)+I(p**2)&quot;,
+  &quot;term&quot;: &quot;f:n&quot;,
+  &quot;n&quot;: 643645,
+  &quot;subjects&quot;: 814,
+  &quot;words&quot;: 22735,
+  &quot;fixed_effect_groups&quot;: 1628,
+  &quot;coefficient&quot;: 0.005275765984176592,
+  &quot;se_two_way&quot;: 0.0011922724232539107,
+  &quot;p_two_way&quot;: 1.0959751255408976e-05,
+  &quot;ci_low&quot;: 0.0029354709189912476,
+  &quot;ci_high&quot;: 0.007616061049361936,
+  &quot;se_subject_only&quot;: 0.0008028497874761497,
+  &quot;se_word_only&quot;: 0.0011658096384481644,
+  &quot;within_r2&quot;: 0.19512764510610037,
+  &quot;df_inference&quot;: 813,
+  &quot;note&quot;: &quot;Outcome is individual log RT, not log of word mean RT. R2 is trial-level within FE and is not comparable with word-level R2. Subject file is the identifier; documented duplicate/questionable files excluded. Two-way inclusion-exclusion covariance, subject-session FE degrees of freedom included.&quot;,
+  &quot;knownness_neighbor_coefficient&quot;: 0.0028761636919335623,
+  &quot;knownness_neighbor_se_two_way&quot;: 0.002499038347619717,
+  &quot;knownness_neighbor_p_two_way&quot;: 0.2501083879272705,
+  &quot;knownness_neighbor_ci_low&quot;: -0.002029164149736936,
+  &quot;knownness_neighbor_ci_high&quot;: 0.00778149153360406
+}</pre></html>

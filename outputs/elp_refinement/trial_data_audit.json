@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/dmbates/EnglishLexicon.jl",
+  "source_zip_sha256": "f57f793896d38ccec369f25157685c9879c14c81bed513b7e0a510552614b210",
+  "skipped_files": [
+    "793DATA.LDT",
+    "9999.LDT",
+    "Data1000.LDT",
+    "Data1010.LDT",
+    "Data1016.LDT",
+    "Data999.LDT"
+  ],
+  "archive_files": 820,
+  "parsed_trials": 2744582,
+  "subjects_parsed": 814,
+  "correct_trimmed_all_stimuli": 2293949,
+  "duplicate_subject_word_rows": 0,
+  "trials_model": 890270,
+  "words_model": 31008,
+  "subjects_model": 814,
+  "fixed_effect_groups": 1628
+}

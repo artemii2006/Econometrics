@@ -1,0 +1,30 @@
+{
+  "english_rows": 4005,
+  "parallel_blocks": 297597,
+  "malformed_blocks_excluded": 1,
+  "exact_unique_anchor_pairs": 259037,
+  "neighbor_filled_pairs": 27734,
+  "matched_talks_before_filters": 2829,
+  "matched_talks_after_filters": 2740,
+  "filters": "native_lang=en; .85<=English length ratio<=1.15; original English 5-gram coverage>=.85; >=10 exact unique anchors",
+  "coverage_summary": {
+    "count": 2740.0,
+    "mean": 0.9848544764619863,
+    "std": 0.019705761440696166,
+    "min": 0.8547094188376754,
+    "25%": 0.9795396258674445,
+    "50%": 0.9917141375055545,
+    "75%": 0.9979900476278266,
+    "max": 1.0
+  },
+  "ratio_summary": {
+    "count": 2740.0,
+    "mean": 0.993782465364729,
+    "std": 0.01092208200059838,
+    "min": 0.8779276082327893,
+    "25%": 0.9935325952609256,
+    "50%": 0.9973890339425587,
+    "75%": 0.9990750375395121,
+    "max": 1.0240784780023782
+  }
+}

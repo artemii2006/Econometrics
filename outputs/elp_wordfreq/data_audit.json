@@ -1,0 +1,15 @@
+{
+  "wordfreq_version": "3.1.1",
+  "input_n": 22789,
+  "matched_n": 22735,
+  "excluded_n": 54,
+  "lookup": "wordfreq en large; alphabetic single tokens; casefold; exact entry required and probability >0.",
+  "scale": "wf_f = zipf_frequency - 3 = log10(frequency per million). Same scale as log10(SUBTLWF). Zero/unknown sentinel is excluded, not treated as an observed frequency.",
+  "frequency_correlation": 0.8761947699009861,
+  "subtlex_frequency_cd_correlation": 0.9880767657653019,
+  "wordfreq_frequency_cd_correlation": 0.8747782707174179,
+  "sources": "https://github.com/rspeer/wordfreq ; mixed sources include SUBTLEX, so not an entirely independent corpus.",
+  "input_sha256": "cdbe13e73852af64ce915c10002c18e2e92836644d74a6e85a93d70921baf4fe",
+  "train_n": 18198,
+  "test_n": 4537
+}

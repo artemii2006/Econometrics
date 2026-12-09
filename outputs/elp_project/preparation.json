@@ -1,0 +1,16 @@
+{
+  "raw_n": 40481,
+  "base_n": 35508,
+  "extended_n": 31008,
+  "prevalence_matched_n": 22789,
+  "ambiguous_norm_keys_excluded": [
+    "false",
+    "true"
+  ],
+  "split_seed": 20261208,
+  "match": "Exact casefold, no lemma imputation",
+  "source_sha256": {
+    "ELP": "8b6721e548d20cba06fd040c0946734a276b0cf8802d2ca7327a3ac83edfc620",
+    "prevalence": "3b2cbee33f7a4eab50e71a7a09461fe28c32bb16c53435327b94cf7b951b76af"
+  }
+}

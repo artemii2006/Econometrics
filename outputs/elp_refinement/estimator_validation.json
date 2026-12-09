@@ -1,0 +1,8 @@
+{
+  "within_estimator_vs_explicit_dummies_max_abs_difference": 5.273559366969494e-16,
+  "two_way_covariance_vs_statsmodels_max_abs_difference": 1.3010426069826053e-16,
+  "synthetic_n": 1200,
+  "synthetic_subjects": 12,
+  "synthetic_words": 100,
+  "passed": true
+}

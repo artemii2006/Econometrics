@@ -1,0 +1,51 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                 target   R-squared:                       0.454
+Model:                            OLS   Adj. R-squared:                  0.452
+Method:                 Least Squares   F-statistic:                     215.6
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):               0.00
+Time:                        10:58:01   Log-Likelihood:                -5827.6
+No. Observations:                6590   AIC:                         1.171e+04
+Df Residuals:                    6565   BIC:                         1.188e+04
+Df Model:                          24                                         
+Covariance Type:                  HC3                                         
+===========================================================================================================
+                                              coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------------------
+const                                       6.4990      0.007    896.572      0.000       6.485       6.513
+num__log_minutes                           -0.0356      0.013     -2.677      0.007      -0.062      -0.010
+num__min_players                           -0.0233      0.008     -2.752      0.006      -0.040      -0.007
+num__log_max_players                       -0.0302      0.010     -2.974      0.003      -0.050      -0.010
+num__min_age                               -0.0055      0.009     -0.612      0.541      -0.023       0.012
+num__year_centered                          0.2658      0.009     29.611      0.000       0.248       0.283
+num__genre_economic                        -0.0188      0.008     -2.341      0.019      -0.035      -0.003
+num__genre_fantasy                         -0.0118      0.008     -1.436      0.151      -0.028       0.004
+num__genre_card_game                        0.0119      0.008      1.454      0.146      -0.004       0.028
+num__genre_wargame                          0.0603      0.010      6.063      0.000       0.041       0.080
+num__genre_party_game                       0.0542      0.010      5.335      0.000       0.034       0.074
+num__genre_children_s_game                 -0.0176      0.009     -1.956      0.050      -0.035    3.73e-05
+num__genre_abstract_strategy               -0.0066      0.007     -0.892      0.372      -0.021       0.008
+num__genre_deduction                        0.0297      0.008      3.742      0.000       0.014       0.045
+num__genre_science_fiction                 -0.0272      0.008     -3.556      0.000      -0.042      -0.012
+num__genre_fighting                         0.0138      0.008      1.789      0.074      -0.001       0.029
+num__genre_adventure                       -0.0103      0.009     -1.197      0.231      -0.027       0.007
+num__genre_negotiation                     -0.0200      0.008     -2.482      0.013      -0.036      -0.004
+num__genre_humor                           -0.0223      0.008     -2.821      0.005      -0.038      -0.007
+num__genre_animals                          0.0163      0.007      2.323      0.020       0.003       0.030
+num__complexity_centered                    0.4172      0.041     10.136      0.000       0.337       0.498
+num__complexity_squared                    -0.0354      0.011     -3.096      0.002      -0.058      -0.013
+num__complexity_x_time                      0.0389      0.039      1.004      0.316      -0.037       0.115
+num__missingindicator_log_minutes          -0.0059      0.006     -1.042      0.298      -0.017       0.005
+num__missingindicator_log_max_players      -0.0108      0.008     -1.289      0.197      -0.027       0.006
+num__missingindicator_complexity_x_time    -0.0059      0.006     -1.042      0.298      -0.017       0.005
+==============================================================================
+Omnibus:                      398.163   Durbin-Watson:                   1.790
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              689.780
+Skew:                          -0.468   Prob(JB):                    1.64e-150
+Kurtosis:                       4.279   Cond. No.                     2.25e+15
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+[2] The smallest eigenvalue is 5.03e-27. This might indicate that there are
+strong multicollinearity problems or that the design matrix is singular.

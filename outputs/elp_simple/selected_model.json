@@ -1,0 +1,11 @@
+{
+  "name": "quadratic_14",
+  "formula": "y ~ f+l+aoa+p+n+dist+cd+f:n+p:n+I(f**2)+I(l**2)+I(aoa**2)+I(p**2)",
+  "n": 22789,
+  "train_n": 18239,
+  "test_n": 4550,
+  "term": "f:n",
+  "moderator_term": "p:n",
+  "parameters": 14,
+  "selection_rule": "Among raw-neighbor models containing BOTH interactions, choose fewest coefficients with development group CV R2 no more than 0.005 below best eligible compact model. No selection by p-values or holdout. Log-neighbor model is a separate shape sensitivity."
+}

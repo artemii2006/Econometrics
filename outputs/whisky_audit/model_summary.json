@@ -1,0 +1,23 @@
+{
+  "selected_by_training_cv": "quadratic_log_age",
+  "formula": "log_price ~ log_age_c + I(log_age_c**2) + score_c + abv_c + C(category)",
+  "seed": 20261208,
+  "n": 1201,
+  "n_train": 972,
+  "n_test": 229,
+  "groups": 190,
+  "age_range": [
+    3.0,
+    70.0
+  ],
+  "price_range": [
+    13.0,
+    60000.0
+  ],
+  "median_price": 120.0,
+  "score_range": [
+    63.0,
+    97.0
+  ],
+  "core_status": "Exploratory historical catalogue association; unknown bottle volumes and review dates remain unresolved."
+}

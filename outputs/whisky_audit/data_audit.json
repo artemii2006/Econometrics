@@ -1,0 +1,37 @@
+{
+  "raw_n": 2247,
+  "source_fields": 7,
+  "raw_missing_cells": 0,
+  "raw_category_counts": {
+    "Single Malt Scotch": 1819,
+    "Blended Scotch Whisky": 211,
+    "Blended Malt Scotch Whisky": 132,
+    "Single Grain Whisky": 57,
+    "Grain Scotch Whisky": 28
+  },
+  "exact_duplicates": 2,
+  "rows_with_repeated_name": 62,
+  "ambiguous_prices": 6,
+  "age_recovered": 19,
+  "age_available": 1227,
+  "abv_ambiguous": 1,
+  "abv_old_100pct_rows": 4,
+  "volume_flag_rows": 55,
+  "eligible_before_volume": 1214,
+  "main_n": 1201,
+  "main_groups": 190,
+  "main_unverified_groups_rows": 160,
+  "main_group_methods": {
+    "dictionary_match": 588,
+    "explicit_distillery": 410,
+    "unverified_prefix": 160,
+    "brand_match": 43
+  },
+  "review_dates_available": false,
+  "reviewer_ids_available": false,
+  "complete_bottle_volume_available": false,
+  "source_updated": "2018-06-13",
+  "source": "https://www.kaggle.com/datasets/koki25ando/22000-scotch-whisky-reviews",
+  "scraper": "https://github.com/koki25ando/Whisky-Data-Scraping/blob/master/whisky.R",
+  "grouping_note": "Name-based brand/distillery groups, not corporate ownership. Explicit distillery mentions take precedence. Some multi-brand aliases merged using official distillery descriptions; unverified prefixes flagged."
+}

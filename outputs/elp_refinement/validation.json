@@ -1,0 +1,7 @@
+{
+  "n_trials": 890270,
+  "no_duplicate_subject_word": true,
+  "rt_range_valid": true,
+  "sanitized_sample_reproduces_original_coefficient_within_1e_10": true,
+  "custom_FE_and_two_way_covariance_validated": true
+}

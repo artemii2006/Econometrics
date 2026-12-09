@@ -1,0 +1,60 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                 target   R-squared:                       0.233
+Model:                            OLS   Adj. R-squared:                  0.206
+Method:                 Least Squares   F-statistic:                     7.549
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):           5.61e-33
+Time:                        10:58:01   Log-Likelihood:                -138.90
+No. Observations:                1079   AIC:                             351.8
+Df Residuals:                    1042   BIC:                             536.2
+Df Model:                          36                                         
+Covariance Type:                  HC3                                         
+============================================================================================================
+                                               coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------------------------------------
+const                                        7.7297      0.106     72.781      0.000       7.521       7.938
+num__altitude_km                             0.0745      0.036      2.064      0.039       0.004       0.145
+num__altitude_squared                       -0.0975      0.028     -3.427      0.001      -0.153      -0.042
+num__moisture                               -0.0210      0.012     -1.807      0.071      -0.044       0.002
+num__washed_x_altitude                       0.1119      0.049      2.272      0.023       0.015       0.209
+num__natural_x_altitude                      0.0074      0.046      0.161      0.872      -0.082       0.097
+cat__origin_China                           -0.0001      0.124     -0.001      0.999      -0.244       0.244
+cat__origin_Colombia                        -0.0740      0.053     -1.398      0.162      -0.178       0.030
+cat__origin_Costa Rica                      -0.0298      0.065     -0.459      0.646      -0.157       0.098
+cat__origin_El Salvador                      0.0582      0.097      0.598      0.550      -0.133       0.249
+cat__origin_Ethiopia                         0.4693      0.088      5.322      0.000       0.296       0.642
+cat__origin_Guatemala                        0.0651      0.046      1.407      0.160      -0.026       0.156
+cat__origin_Honduras                        -0.2180      0.060     -3.624      0.000      -0.336      -0.100
+cat__origin_Indonesia                       -0.0548      0.101     -0.544      0.587      -0.253       0.143
+cat__origin_Kenya                            0.2888      0.085      3.408      0.001       0.122       0.455
+cat__origin_Mexico                          -0.0645      0.045     -1.440      0.150      -0.152       0.023
+cat__origin_Nicaragua                       -0.3325      0.094     -3.556      0.000      -0.516      -0.149
+cat__origin_Taiwan                          -0.0009      0.057     -0.015      0.988      -0.112       0.110
+cat__origin_Tanzania, United Republic Of    -0.0849      0.060     -1.403      0.161      -0.204       0.034
+cat__origin_Thailand                         0.0729      0.091      0.797      0.426      -0.107       0.252
+cat__origin_Uganda                           0.1556      0.088      1.778      0.076      -0.016       0.327
+cat__origin_infrequent_sklearn              -0.0397      0.065     -0.615      0.539      -0.166       0.087
+cat__process_Natural / Dry                  -0.0517      0.132     -0.393      0.695      -0.310       0.207
+cat__process_Other                          -0.1192      0.094     -1.268      0.205      -0.304       0.065
+cat__process_Semi-washed / Semi-pulped       0.0031      0.081      0.039      0.969      -0.157       0.163
+cat__process_Washed / Wet                   -0.2610      0.113     -2.305      0.021      -0.483      -0.039
+cat__process_infrequent_sklearn             -0.0397      0.120     -0.329      0.742      -0.276       0.197
+cat__variety_Catimor                         0.0367      0.095      0.386      0.700      -0.150       0.223
+cat__variety_Catuai                          0.0220      0.045      0.493      0.622      -0.065       0.109
+cat__variety_Caturra                         0.0614      0.036      1.710      0.088      -0.009       0.132
+cat__variety_Missing                         0.0141      0.078      0.180      0.857      -0.140       0.168
+cat__variety_Mundo Novo                     -0.0579      0.053     -1.089      0.276      -0.162       0.046
+cat__variety_Other                           0.0387      0.044      0.879      0.379      -0.048       0.125
+cat__variety_SL14                           -0.0292      0.095     -0.307      0.759      -0.216       0.157
+cat__variety_Typica                         -0.0654      0.037     -1.765      0.078      -0.138       0.007
+cat__variety_Yellow Bourbon                 -0.0756      0.053     -1.415      0.157      -0.180       0.029
+cat__variety_infrequent_sklearn              0.0129      0.048      0.269      0.788      -0.082       0.108
+==============================================================================
+Omnibus:                      195.873   Durbin-Watson:                   1.151
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):             1235.237
+Skew:                          -0.671   Prob(JB):                    5.91e-269
+Kurtosis:                       8.067   Cond. No.                         36.2
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

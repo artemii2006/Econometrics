@@ -1,0 +1,131 @@
+{
+  "n": 2740,
+  "n_train": 2199,
+  "n_test": 541,
+  "speaker_groups": 2269,
+  "train_test_speaker_overlap": 0,
+  "random_seed": 20261208,
+  "snapshot": "2020-05-01",
+  "publication_min": "2006-06-27",
+  "publication_max": "2020-04-27",
+  "event_counts": {
+    "TED": 1929,
+    "TEDx": 396,
+    "TED-Ed": 309,
+    "Other": 106
+  },
+  "top_topics": [
+    "science",
+    "technology",
+    "culture",
+    "global issues",
+    "design",
+    "TEDx",
+    "business",
+    "health",
+    "TED-Ed",
+    "animation",
+    "society",
+    "biology",
+    "social change",
+    "history",
+    "education"
+  ],
+  "mean_word_length_correlation": 0.8887562183852021,
+  "mean_word_length_mean_en": 4.420822889123124,
+  "mean_word_length_mean_de": 5.3893502447895605,
+  "paired_rmse_bootstrap": {
+    "delta_definition": "German RMSE minus English RMSE; negative favors German",
+    "point": -0.007407659357897334,
+    "ci95": [
+      -0.013930092107061198,
+      -0.0004024765328140629
+    ],
+    "replicates": 2000
+  },
+  "diagnostics": [
+    {
+      "model": "Controls",
+      "full_sample_r2": 0.1319072806703131,
+      "bp_koenker_p": 5.550899271358049e-12,
+      "reset_hc3_p": 3.1915130987338756e-07,
+      "joint_text_hc3_p": null,
+      "text_vif": {},
+      "condition_number": 35.03075473043419
+    },
+    {
+      "model": "English",
+      "full_sample_r2": 0.15735101452247535,
+      "bp_koenker_p": 1.9362083519668174e-17,
+      "reset_hc3_p": 9.898180008420905e-08,
+      "joint_text_hc3_p": 1.066452578379678e-10,
+      "text_vif": {
+        "mean_word_length_en": 2.9970195108023043,
+        "mean_sentence_length_en": 1.4256862383558662,
+        "mattr_50_en": 1.7364990494193815,
+        "questions_per_100_words_en": 1.3074549702644236,
+        "numbers_per_100_words_en": 1.073380077623343,
+        "i_per_100_words_en": 2.240578360666669,
+        "we_per_100_words_en": 1.4451181623572218,
+        "log_word_count_en": 10.217187586927139
+      },
+      "condition_number": 40.41085380006674
+    },
+    {
+      "model": "German",
+      "full_sample_r2": 0.16126696379332728,
+      "bp_koenker_p": 2.219371145881518e-15,
+      "reset_hc3_p": 1.2838892673898449e-09,
+      "joint_text_hc3_p": 1.37891988567879e-13,
+      "text_vif": {
+        "mean_word_length_de": 2.4377004093180235,
+        "mean_sentence_length_de": 1.323920614993334,
+        "mattr_50_de": 1.8242240410330617,
+        "questions_per_100_words_de": 1.280080481265866,
+        "numbers_per_100_words_de": 1.0857760352994168,
+        "i_per_100_words_de": 1.980272479802837,
+        "we_per_100_words_de": 1.4218843847769358,
+        "log_word_count_de": 10.466379739615464
+      },
+      "condition_number": 39.74510894915858
+    },
+    {
+      "model": "English + German",
+      "full_sample_r2": 0.17305498700401034,
+      "bp_koenker_p": 3.4101397267777776e-16,
+      "reset_hc3_p": 4.502472114439114e-07,
+      "joint_text_hc3_p": 1.6626040295195584e-15,
+      "text_vif": {
+        "mean_word_length_en": 8.176473191992573,
+        "mean_sentence_length_en": 6.085622347453754,
+        "mattr_50_en": 4.297220759978322,
+        "questions_per_100_words_en": 30.884312802538123,
+        "numbers_per_100_words_en": 5.825297487597659,
+        "i_per_100_words_en": 36.55719589483111,
+        "we_per_100_words_en": 13.62318073783014,
+        "log_word_count_en": 168.30652896028505,
+        "mean_word_length_de": 6.677848721920887,
+        "mean_sentence_length_de": 5.685144868191357,
+        "mattr_50_de": 4.570748491456663,
+        "questions_per_100_words_de": 30.510557701605688,
+        "numbers_per_100_words_de": 5.944788298555164,
+        "i_per_100_words_de": 36.32028309378834,
+        "we_per_100_words_de": 13.836408436198115,
+        "log_word_count_de": 173.84576985306995
+      },
+      "condition_number": 50.90781636478999
+    }
+  ],
+  "sources": {
+    "metadata_english": "https://www.kaggle.com/datasets/miguelcorraljr/ted-ultimate-dataset",
+    "parallel_transcripts": "https://www.kaggle.com/datasets/db189ab19e7dfeda/ted-talks-transcripts-parallel-corpus"
+  },
+  "feature_note": "Unicode word tokens retain internal apostrophes; character lengths count letters only. Sentence segmentation is punctuation-based. MATTR uses a 50-token rolling window. Subject pronouns I/ich and we/wir are counted, including common English contractions. No rare-word or terminology dictionary was used.",
+  "limitations": [
+    "German translations are from a December 2022 corpus, later than the May 2020 view snapshot.",
+    "Parallel corpus contains aligned excerpts rather than guaranteed complete raw transcripts; English coverage filters applied.",
+    "German metrics are proxy measurements, not audience-specific exposure.",
+    "Topic and speaker fame confounding remains; estimates are not causal.",
+    "No automatic outlier removal or selection for significance."
+  ]
+}

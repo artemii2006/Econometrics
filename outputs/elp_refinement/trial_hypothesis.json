@@ -1,0 +1,19 @@
+{
+  "model": "subject-session FE, trial position, word covariates",
+  "formula": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+bs(aoa,df=4):bs(Length,df=4)+f:n",
+  "term": "f:n",
+  "n": 890270,
+  "subjects": 814,
+  "words": 31008,
+  "fixed_effect_groups": 1628,
+  "coefficient": 0.007015804978270268,
+  "se_two_way": 0.0010984499833137998,
+  "p_two_way": 2.8438681829020665e-10,
+  "ci_low": 0.004859672684036416,
+  "ci_high": 0.009171937272504121,
+  "se_subject_only": 0.0008016411196758214,
+  "se_word_only": 0.0010689353025883604,
+  "within_r2": 0.16817449910352933,
+  "df_inference": 813,
+  "note": "Outcome is individual log RT, not log of word mean RT. R2 is trial-level within FE and is not comparable with word-level R2. Subject file is the identifier; documented duplicate/questionable files excluded. Two-way inclusion-exclusion covariance, subject-session FE degrees of freedom included."
+}

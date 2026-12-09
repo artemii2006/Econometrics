@@ -1,0 +1,93 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:              log_price   R-squared:                       0.792
+Model:                            OLS   Adj. R-squared:                  0.774
+Method:                 Least Squares   F-statistic:                     32.16
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):           8.84e-15
+Time:                        11:20:08   Log-Likelihood:                -709.46
+No. Observations:                 879   AIC:                             1559.
+Df Residuals:                     809   BIC:                             1893.
+Df Model:                          69                                         
+Covariance Type:              cluster                                         
+===============================================================================================================
+                                                  coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------------------------------------
+Intercept                                       4.7357      0.018    260.467      0.000       4.700       4.771
+C(producer_group)[T.aberlour]                  -0.4456      0.001   -303.207      0.000      -0.449      -0.443
+C(producer_group)[T.arran]                     -0.3692      0.014    -25.583      0.000      -0.398      -0.341
+C(producer_group)[T.auchentoshan]              -0.4794      0.048     -9.967      0.000      -0.574      -0.385
+C(producer_group)[T.auchroisk]                 -0.2678      0.052     -5.198      0.000      -0.369      -0.167
+C(producer_group)[T.aultmore]                  -0.2573      0.056     -4.581      0.000      -0.367      -0.147
+C(producer_group)[T.balvenie]                   0.3219      0.037      8.762      0.000       0.250       0.394
+C(producer_group)[T.ben nevis]                 -0.3260      0.033     -9.930      0.000      -0.390      -0.262
+C(producer_group)[T.benriach]                  -0.3092      0.035     -8.912      0.000      -0.377      -0.241
+C(producer_group)[T.bladnoch]                  -0.1650      0.025     -6.634      0.000      -0.214      -0.116
+C(producer_group)[T.blair athol]               -0.2977      0.033     -8.950      0.000      -0.363      -0.232
+C(producer_group)[T.bowmore]                   -0.1030      0.058     -1.775      0.076      -0.217       0.011
+C(producer_group)[T.brora]                     -0.1164      0.107     -1.083      0.279      -0.327       0.094
+C(producer_group)[T.bruichladdich]             -0.4221      0.058     -7.269      0.000      -0.536      -0.308
+C(producer_group)[T.bunnahabhain]              -0.2291      0.048     -4.779      0.000      -0.323      -0.135
+C(producer_group)[T.caol ila]                  -0.4239      0.034    -12.383      0.000      -0.491      -0.357
+C(producer_group)[T.clynelish]                 -0.3014      0.021    -14.593      0.000      -0.342      -0.261
+C(producer_group)[T.cragganmore]               -0.4093      0.044     -9.226      0.000      -0.496      -0.322
+C(producer_group)[T.craigellachie]             -0.0069      0.025     -0.281      0.779      -0.055       0.041
+C(producer_group)[T.dailuaine]                 -0.4499      0.057     -7.907      0.000      -0.561      -0.338
+C(producer_group)[T.dalmore]                    1.1480      0.076     15.168      0.000       1.000       1.296
+C(producer_group)[T.deanston]                  -0.2294      0.055     -4.138      0.000      -0.338      -0.121
+C(producer_group)[T.edradour]                  -0.1849      0.037     -4.946      0.000      -0.258      -0.112
+C(producer_group)[T.glen garioch]              -0.2483      0.031     -8.108      0.000      -0.308      -0.188
+C(producer_group)[T.glen grant]                -0.7746      0.086     -8.991      0.000      -0.943      -0.606
+C(producer_group)[T.glen moray]                -0.5565      0.023    -23.850      0.000      -0.602      -0.511
+C(producer_group)[T.glen ord]                  -0.1615      0.022     -7.418      0.000      -0.204      -0.119
+C(producer_group)[T.glen scotia]               -0.2625      0.011    -24.179      0.000      -0.284      -0.241
+C(producer_group)[T.glenburgie]                -0.6591      0.065    -10.214      0.000      -0.786      -0.533
+C(producer_group)[T.glencadam]                 -0.4279      0.035    -12.304      0.000      -0.496      -0.360
+C(producer_group)[T.glendronach]               -0.2517      0.038     -6.601      0.000      -0.326      -0.177
+C(producer_group)[T.glendullan]                -0.5302      0.034    -15.511      0.000      -0.597      -0.463
+C(producer_group)[T.glenfarclas]               -0.6042      0.147     -4.107      0.000      -0.893      -0.316
+C(producer_group)[T.glenfiddich]                0.1937      0.061      3.181      0.001       0.074       0.313
+C(producer_group)[T.glenglassaugh]             -0.3937      0.126     -3.117      0.002      -0.641      -0.146
+C(producer_group)[T.glengoyne]                 -0.0253      0.043     -0.584      0.559      -0.110       0.059
+C(producer_group)[T.glenlivet]                 -0.8289      0.066    -12.601      0.000      -0.958      -0.700
+C(producer_group)[T.glenmorangie]               0.0494      0.022      2.217      0.027       0.006       0.093
+C(producer_group)[T.glenrothes]                -0.8642      0.058    -14.965      0.000      -0.977      -0.751
+C(producer_group)[T.glenturret]                -0.5144      0.039    -13.239      0.000      -0.591      -0.438
+C(producer_group)[T.highland park]             -0.3168      0.039     -8.078      0.000      -0.394      -0.240
+C(producer_group)[T.jura]                      -0.4225      0.031    -13.746      0.000      -0.483      -0.362
+C(producer_group)[T.lagavulin]                  0.1793      0.044      4.089      0.000       0.093       0.265
+C(producer_group)[T.laphroaig]                 -0.2912      0.036     -7.979      0.000      -0.363      -0.220
+C(producer_group)[T.linkwood]                  -0.3778      0.040     -9.342      0.000      -0.457      -0.298
+C(producer_group)[T.littlemill]                -0.1395      0.050     -2.803      0.005      -0.237      -0.042
+C(producer_group)[T.loch lomond]               -0.2210      0.051     -4.312      0.000      -0.321      -0.121
+C(producer_group)[T.longmorn]                  -0.3917      0.044     -8.991      0.000      -0.477      -0.306
+C(producer_group)[T.macallan]                  -0.1971      0.047     -4.233      0.000      -0.288      -0.106
+C(producer_group)[T.mortlach]                  -0.7022      0.042    -16.823      0.000      -0.784      -0.620
+C(producer_group)[T.old pulteney]              -0.3503      0.065     -5.380      0.000      -0.478      -0.223
+C(producer_group)[T.port ellen]                 0.0059      0.094      0.062      0.950      -0.178       0.190
+C(producer_group)[T.rosebank]                   0.0383      0.033      1.156      0.248      -0.027       0.103
+C(producer_group)[T.royal brackla]              0.0678      0.009      7.531      0.000       0.050       0.085
+C(producer_group)[T.scapa]                     -0.3292      0.010    -31.534      0.000      -0.350      -0.309
+C(producer_group)[T.speyside]                  -0.7123      0.047    -15.318      0.000      -0.803      -0.621
+C(producer_group)[T.springbank]                -0.1637      0.036     -4.571      0.000      -0.234      -0.094
+C(producer_group)[T.strathisla]                -1.5845      0.129    -12.320      0.000      -1.837      -1.332
+C(producer_group)[T.talisker]                  -0.5119      0.071     -7.164      0.000      -0.652      -0.372
+C(producer_group)[T.tobermory]                 -0.2722      0.029     -9.497      0.000      -0.328      -0.216
+C(producer_group)[T.tomatin]                   -0.7662      0.051    -15.038      0.000      -0.866      -0.666
+C(producer_group)[T.tomintoul]                 -0.8999      0.077    -11.646      0.000      -1.051      -0.748
+C(producer_group)[T.unverified benromach]      -0.4573      0.026    -17.903      0.000      -0.507      -0.407
+C(producer_group)[T.unverified inchmurrin]     -0.1459      0.048     -3.045      0.002      -0.240      -0.052
+C(producer_group)[T.unverified port askaig]    -0.4431      0.044    -10.178      0.000      -0.528      -0.358
+C(producer_group)[T.unverified scotch malt]    -0.3141      0.052     -6.034      0.000      -0.416      -0.212
+log_age_c                                       1.2061      0.070     17.270      0.000       1.069       1.343
+I(log_age_c ** 2)                               1.6458      0.166      9.915      0.000       1.320       1.971
+score_c                                         0.0188      0.007      2.703      0.007       0.005       0.032
+abv_c                                           0.0252      0.005      5.077      0.000       0.015       0.035
+==============================================================================
+Omnibus:                       47.266   Durbin-Watson:                   1.960
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              138.625
+Skew:                           0.192   Prob(JB):                     7.90e-31
+Kurtosis:                       4.907   Cond. No.                         665.
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)

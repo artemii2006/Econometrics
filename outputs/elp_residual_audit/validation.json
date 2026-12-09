@@ -1,0 +1,8 @@
+{
+  "word_indices_align_with_sanitized_trial_sample": true,
+  "same_word_sample_n": 31008,
+  "recommended_model_full_rank_and_checked_condition_number": true,
+  "inferential_covariance_method_previously_verified_against_explicit_dummies_and_statsmodels": true,
+  "in_sample_residual_diagnosis_replaced_with_development_only_OOF": true,
+  "invalid_context_frequency_design_excluded": true
+}

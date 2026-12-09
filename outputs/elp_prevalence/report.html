@@ -1,0 +1,215 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>ELP — независимая известность</title><style>body{font:16px/1.5 system-ui;max-width:1300px;margin:40px auto;padding:0 24px;color:#1c2936}table{border-collapse:collapse;font-size:12px}td,th{padding:7px;border:1px solid #ddd}pre{white-space:pre-wrap;background:#f3f5f7;padding:15px}</style><h1>ELP: независимая известность слов, RESET и гипотеза</h1><p><strong>Итог:</strong> независимая известность заметно улучшает объяснение и прогноз среднего времени распознавания. Добавление её как обычного контроля сохраняет исходное взаимодействие частоты и соседства. Но после разрешения известности самой менять связь соседства со временем реакции отдельное взаимодействие частоты перестаёт быть значимым на уровне 5%. Это подтверждается проверкой индивидуальных ответов. RESET всё ещё отвергает форму.</p>
+<h2>Источник и независимость</h2><p>Использовано официальное приложение ESM2 к Brysbaert, Mandera, McCormick &amp; Keuleers (2019), Word prevalence norms for 62,000 English lemmas, DOI 10.3758/s13428-018-1077-9. Нормы собраны в отдельном онлайн-тесте знания слов более чем у 220 тысяч носителей английского из США и Великобритании. Это отдельный сбор, а не преобразование точности ELP. Независимость процедур сбора не означает, что известность причинно назначена случайно или не связана с частотой.</p><p>Pknown — доля заявивших знание слова. Опубликованная шкала Prevalence = Φ⁻¹(0.005+0.99×Pknown); формула проверена по скачанной таблице с точностью лучше 10⁻¹⁰. Это пробит-преобразование, а не обычная стандартизация по среднему и SD. Оно позволяет различать очень известные слова. Для чувствительности проверены также нормы только по респондентам США.</p><p>В ESM1 есть ELP-реакции, точность и Prev_ELP_LDT. Эти поля не использованы. Основной анализ берёт только Word, Pknown, Nobs и независимые оценки Prevalence из ESM2.</p>
+<h2>Сопоставление</h2><p>Статья сообщает 61 858 слов; скачанный официальный лист содержит 61 855 строк. При приведении регистра обнаружены неоднозначные ключи TRUE/true и FALSE/false с разными оценками: обе пары исключены, а не усреднены. Сопоставление — только точное по строке после удаления краевых пробелов и приведения регистра, без стемминга, лемматизации или заполнения пропусков. Совпало 22 789 из 31 008 слов (73.5%); 8 219 не сопоставились, в основном это словоформы. Расширение через леммы не выполнялось.</p><p>Каждая модель сравнивается с базовой на одних и тех же 22 789 словах. Поэтому baseline здесь отличается от прежнего результата по 31 008 словам. Старые семейные train/holdout-метки сохранены. Пять групповых CV-блоков заново построены только внутри обучающей части. Holdout уже использовался ранее и не является независимым подтверждением.</p>
+<h2>Качество прогноза и RESET</h2><p>Базовая модель на совпавших словах: CV R²=0.6207, holdout R²=0.6378, MAE=58.80 мс. С нелинейной известностью: CV R²=0.6692, holdout R²=0.6824, MAE=55.05 мс. Все R² относятся к логарифму среднего RT. Перевод в миллисекунды использует общую поправку Дюана, оцененную только на обучении.</p><p>Проверены линейная, квадратичная и сплайновая известность, а также её взаимодействие с частотой. Выбор основной расширенной модели — максимум development CV R², не p-value RESET. RESET — совместный тест квадрата и куба предсказания, HC3; дополнительно приведена кластеризация по приблизительным словообразовательным семействам, не заменяющая учёт участников. Все новые формы исследовательские, без поправки на поиск спецификаций.</p><p>RESET после добавления сплайна известности всё ещё отвергает форму: p≈1.13×10⁻⁵. В отдельной дополнительной проверке с известностью×соседством p≈0.00985; на уровне 5% тест по-прежнему отвергает модель. Разница p-value не является мерой размера ошибки спецификации.</p>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>n</th>
+      <th>parameters</th>
+      <th>cv_r2</th>
+      <th>cv_fold_sd</th>
+      <th>r2</th>
+      <th>interaction_coefficient</th>
+      <th>interaction_se_HC3</th>
+      <th>interaction_p_HC3</th>
+      <th>reset_2_3_HC3_p</th>
+      <th>reset_2_3_family_cluster_p</th>
+      <th>selected_by_dev_cv</th>
+      <th>test_r2_log</th>
+      <th>test_mae_ms</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>matched_baseline</td>
+      <td>22789</td>
+      <td>90</td>
+      <td>0.620741</td>
+      <td>0.00560601</td>
+      <td>0.628018</td>
+      <td>0.00837829</td>
+      <td>0.00149343</td>
+      <td>2.02197e-08</td>
+      <td>1.39674e-08</td>
+      <td>1.21235e-08</td>
+      <td>False</td>
+      <td>0.6378</td>
+      <td>58.8023</td>
+    </tr>
+    <tr>
+      <td>prevalence_linear</td>
+      <td>22789</td>
+      <td>91</td>
+      <td>0.662396</td>
+      <td>0.00510921</td>
+      <td>0.668076</td>
+      <td>0.00817886</td>
+      <td>0.00149366</td>
+      <td>4.35756e-08</td>
+      <td>7.77942e-11</td>
+      <td>4.97556e-11</td>
+      <td>False</td>
+      <td>0.673451</td>
+      <td>55.7753</td>
+    </tr>
+    <tr>
+      <td>prevalence_quadratic</td>
+      <td>22789</td>
+      <td>92</td>
+      <td>0.66746</td>
+      <td>0.00752935</td>
+      <td>0.673266</td>
+      <td>0.00858638</td>
+      <td>0.00145844</td>
+      <td>3.92416e-09</td>
+      <td>8.40407e-25</td>
+      <td>1.64782e-24</td>
+      <td>False</td>
+      <td>0.678733</td>
+      <td>55.4383</td>
+    </tr>
+    <tr>
+      <td>prevalence_spline</td>
+      <td>22789</td>
+      <td>95</td>
+      <td>0.669214</td>
+      <td>0.00713965</td>
+      <td>0.675978</td>
+      <td>0.00875337</td>
+      <td>0.00145144</td>
+      <td>1.63132e-09</td>
+      <td>1.12669e-05</td>
+      <td>1.19756e-05</td>
+      <td>True</td>
+      <td>0.682405</td>
+      <td>55.0527</td>
+    </tr>
+    <tr>
+      <td>prevalence_frequency</td>
+      <td>22789</td>
+      <td>96</td>
+      <td>0.669189</td>
+      <td>0.00714531</td>
+      <td>0.675989</td>
+      <td>0.00877448</td>
+      <td>0.00145201</td>
+      <td>1.51288e-09</td>
+      <td>4.68958e-07</td>
+      <td>4.48304e-07</td>
+      <td>False</td>
+      <td>0.682427</td>
+      <td>55.0493</td>
+    </tr>
+  </tbody>
+</table><h2>Что произошло с гипотезой</h2><p>При добавлении известности только как контроля коэффициент частота×соседи остаётся положительным и значимым: HC3 p≈1.63×10⁻⁹. Проверка 644 770 индивидуальных ответов 814 участников на 22 789 словах, с эффектами «участник×сессия» и двухмерной кластеризацией по участнику и слову: p≈1.48×10⁻⁹.</p><p>Затем проведена отдельная исследовательская проверка: разрешено взаимодействие известность×соседи. Это проверяет, не отражает ли прежнее взаимодействие частоты то, что соседство связано с RT по-разному у известных и малоизвестных слов. В модели средних коэффициент частота×соседи уменьшается с 0.00875 до 0.00291; 95% HC3 CI [−0.00041; 0.00623], p≈0.086. Взаимодействие известность×соседи значимо: p≈6.09×10⁻⁸. CV R² этой спецификации=0.66995; holdout R²=0.68247 — дополнительный выигрыш в прогнозе мал.</p><p>В проверке индивидуальных ответов частота×соседи: коэффициент≈0.00197, 95% CI [−0.00055; 0.00450], p≈0.126. Известность×соседи: коэффициент≈0.01815, p≈3.13×10⁻¹². В индивидуальной модели y=log индивидуального RT, а в основной y=log среднего RT, поэтому параметры не обязаны совпадать.</p><p><strong>Корректный вывод:</strong> прежнее взаимодействие частоты не устойчиво к такому дополнительному контролю формы. Недостаточно оснований утверждать, что именно частота независимо модифицирует связь соседства с распознаванием. Это не доказывает нулевой эффект частоты и не устанавливает причинную роль известности. Новый модератор найден в ходе исследовательской проверки, а не в независимом подтверждающем эксперименте.</p>
+<h2>Остатки и устойчивость</h2><img src="prevalence_charts.png" style="width:100%"><p>Остатки построены только на обучающей части вне обучения по семейной CV; положительное значение означает, что слово медленнее предсказания. До включения известности диапазон средних остатков по её бинам был примерно −2.2…+3.9%, после — −0.4…+0.4%. Связь с точностью ELP ослабла, но сохранилась. Точность и Obs не включены как предикторы. Интервалы в графиках приблизительные по словам; нижний правый график показывает HC3-интервалы одинаковых словесных моделей.</p><p>Нормы по респондентам США также улучшают содержательное сопоставление популяций, но в этой чувствительности RESET тоже отвергает форму. Нормы собраны в другое время и на другой популяции; оценки знания слов имеют погрешность, которая здесь отдельно не моделируется. Известность не равна индивидуальному знанию конкретного участника ELP.</p><h2>US-нормы: чувствительность</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>n</th>
+      <th>interaction_coefficient</th>
+      <th>interaction_p_HC3</th>
+      <th>reset_2_3_HC3_p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>prevalence_linear</td>
+      <td>22789</td>
+      <td>0.00850393</td>
+      <td>1.60619e-08</td>
+      <td>1.89253e-11</td>
+    </tr>
+    <tr>
+      <td>prevalence_spline</td>
+      <td>22789</td>
+      <td>0.00909012</td>
+      <td>5.39827e-10</td>
+      <td>2.10436e-07</td>
+    </tr>
+  </tbody>
+</table><h2>Аудит данных</h2><pre>{
+  &quot;source_article&quot;: &quot;https://doi.org/10.3758/s13428-018-1077-9&quot;,
+  &quot;norms_download&quot;: &quot;https://static-content.springer.com/esm/art%3A10.3758%2Fs13428-018-1077-9/MediaObjects/13428_2018_1077_MOESM2_ESM.xlsx&quot;,
+  &quot;norms_sha256&quot;: &quot;3b2cbee33f7a4eab50e71a7a09461fe28c32bb16c53435327b94cf7b951b76af&quot;,
+  &quot;published_n_words&quot;: 61858,
+  &quot;downloaded_rows&quot;: 61855,
+  &quot;excluded_ambiguous_casefold_keys&quot;: [
+    &quot;false&quot;,
+    &quot;true&quot;
+  ],
+  &quot;original_elp_n&quot;: 31008,
+  &quot;exact_matched_n&quot;: 22789,
+  &quot;unmatched_n&quot;: 8219,
+  &quot;match_rule&quot;: &quot;Whitespace trim and Unicode casefold; ambiguous keys excluded; no stemming, lemmatization or imputation.&quot;,
+  &quot;scale&quot;: &quot;prev = normal quantile(0.005 + 0.99*Pknown); an independent estimate, not ELP accuracy.&quot;,
+  &quot;excluded_external_columns&quot;: [
+    &quot;I_Mean_RT&quot;,
+    &quot;I_Zscore&quot;,
+    &quot;I_Mean_Accuracy&quot;,
+    &quot;Prev_ELP_LDT&quot;
+  ],
+  &quot;coverage_fraction&quot;: 0.7349393704850361,
+  &quot;prevalence_summary&quot;: {
+    &quot;count&quot;: 22789.0,
+    &quot;mean&quot;: 1.9291661664289272,
+    &quot;std&quot;: 0.5374597521844193,
+    &quot;min&quot;: -0.9332357612806315,
+    &quot;25%&quot;: 1.6448536269514753,
+    &quot;50%&quot;: 2.1068924460830787,
+    &quot;75%&quot;: 2.326820683563103,
+    &quot;max&quot;: 2.5758293035489
+  },
+  &quot;nobs_summary&quot;: {
+    &quot;count&quot;: 22789.0,
+    &quot;mean&quot;: 401.8989424722454,
+    &quot;std&quot;: 25.326083210934154,
+    &quot;min&quot;: 129.0,
+    &quot;25%&quot;: 386.0,
+    &quot;50%&quot;: 402.0,
+    &quot;75%&quot;: 418.0,
+    &quot;max&quot;: 622.0
+  }
+}</pre><h2>Дополнительная проверка взаимодействий</h2><pre>{
+  &quot;formula&quot;: &quot;y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+bs(aoa,df=4):bs(Length,df=4)+f:n+bs(OLD,df=4)+bs(cd,df=4)+bs(pn,knots=(1,),lower_bound=0,upper_bound=4)+C(pos_group)+bs(prev,knots=(1,2),lower_bound=-2.6,upper_bound=2.6)+prev:n&quot;,
+  &quot;n&quot;: 22789,
+  &quot;r2&quot;: 0.6765024614289687,
+  &quot;cv_r2&quot;: 0.6699464203734051,
+  &quot;test_r2_log&quot;: 0.6824714553365954,
+  &quot;test_mae_ms&quot;: 55.01870113281818,
+  &quot;frequency_neighbors_coefficient&quot;: 0.002908109579168914,
+  &quot;frequency_neighbors_se&quot;: 0.0016937842890358242,
+  &quot;frequency_neighbors_p&quot;: 0.08599190662515417,
+  &quot;frequency_neighbors_ci_low&quot;: -0.00041164662492108265,
+  &quot;frequency_neighbors_ci_high&quot;: 0.006227865783258911,
+  &quot;prevalence_neighbors_coefficient&quot;: 0.017070948932793702,
+  &quot;prevalence_neighbors_se&quot;: 0.0031518704335310806,
+  &quot;prevalence_neighbors_p&quot;: 6.090186416377129e-08,
+  &quot;reset_2_3_HC3_p&quot;: 0.0098512101821633,
+  &quot;note&quot;: &quot;Exploratory additional check proposed after fitting additive prevalence controls; not a preregistered confirmation. Does frequency-neighbor interaction survive allowing independent knownness to modify the neighbor association?&quot;
+}</pre><h2>Индивидуальные ответы: оба модератора</h2><pre>{
+  &quot;model&quot;: &quot;subject-session FE, trial position, word covariates&quot;,
+  &quot;formula&quot;: &quot;y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+bs(aoa,df=4):bs(Length,df=4)+f:n+bs(OLD,df=4)+bs(cd,df=4)+bs(pn,knots=(1,),lower_bound=0,upper_bound=4)+C(pos_group)+bs(prev,knots=(1,2),lower_bound=-2.6,upper_bound=2.6)+prev:n&quot;,
+  &quot;term&quot;: &quot;f:n&quot;,
+  &quot;n&quot;: 644770,
+  &quot;subjects&quot;: 814,
+  &quot;words&quot;: 22789,
+  &quot;fixed_effect_groups&quot;: 1628,
+  &quot;coefficient&quot;: 0.001973278646068124,
+  &quot;se_two_way&quot;: 0.0012876041727323166,
+  &quot;p_two_way&quot;: 0.12578327927547517,
+  &quot;ci_low&quot;: -0.000554141792906299,
+  &quot;ci_high&quot;: 0.004500699085042547,
+  &quot;se_subject_only&quot;: 0.0009531630137049068,
+  &quot;se_word_only&quot;: 0.0012905565449092644,
+  &quot;within_r2&quot;: 0.1989612287074105,
+  &quot;df_inference&quot;: 813,
+  &quot;note&quot;: &quot;Outcome is individual log RT, not log of word mean RT. R2 is trial-level within FE and is not comparable with word-level R2. Subject file is the identifier; documented duplicate/questionable files excluded. Two-way inclusion-exclusion covariance, subject-session FE degrees of freedom included.&quot;,
+  &quot;knownness_neighbor_coefficient&quot;: 0.018147995177908383,
+  &quot;knownness_neighbor_se_two_way&quot;: 0.002563405530846462,
+  &quot;knownness_neighbor_p_two_way&quot;: 3.1270305612312105e-12,
+  &quot;knownness_neighbor_ci_low&quot;: 0.013116321881686217,
+  &quot;knownness_neighbor_ci_high&quot;: 0.023179668474130548
+}</pre><p>Источник: <a href="https://link.springer.com/article/10.3758/s13428-018-1077-9">статья и официальные приложения</a>; <a href="https://elexicon.wustl.edu/">ELP</a>; <a href="https://github.com/dmbates/EnglishLexicon.jl">копия и документация индивидуальных данных</a>.</p></html>

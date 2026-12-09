@@ -1,0 +1,19 @@
+{
+  "sources": {
+    "work/elp/elp_official.csv": {
+      "bytes": 3573811,
+      "sha256": "8b6721e548d20cba06fd040c0946734a276b0cf8802d2ca7327a3ac83edfc620"
+    },
+    "work/elp_prevalence/ESM2.xlsx": {
+      "bytes": 8453860,
+      "sha256": "3b2cbee33f7a4eab50e71a7a09461fe28c32bb16c53435327b94cf7b951b76af"
+    },
+    "work/elp_refinement/ldt_raw.zip": {
+      "bytes": 36537458,
+      "sha256": "f57f793896d38ccec369f25157685c9879c14c81bed513b7e0a510552614b210"
+    }
+  },
+  "elp": "https://elexicon.wustl.edu/query13/query13.html",
+  "prevalence": "https://static-content.springer.com/esm/art%3A10.3758%2Fs13428-018-1077-9/MediaObjects/13428_2018_1077_MOESM2_ESM.xlsx",
+  "trials": "https://raw.githubusercontent.com/dmbates/EnglishLexicon.jl/main/ldt_raw.zip"
+}

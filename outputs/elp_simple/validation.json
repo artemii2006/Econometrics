@@ -1,0 +1,10 @@
+{
+  "word_n": 22789,
+  "coefficient_count_including_intercept": 14,
+  "all_main_designs_checked_for_full_rank": "asserted during fitting",
+  "same_word_order_and_old_trial_indices": true,
+  "family_split_disjoint": true,
+  "matched_prediction_metrics_finite": true,
+  "trial_n": 644770,
+  "covariance_method_verified_in_previous_stage": "explicit fixed-effect dummies and statsmodels two-way covariance"
+}

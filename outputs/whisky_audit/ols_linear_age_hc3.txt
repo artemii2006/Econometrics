@@ -1,0 +1,31 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:              log_price   R-squared:                       0.689
+Model:                            OLS   Adj. R-squared:                  0.687
+Method:                 Least Squares   F-statistic:                     193.5
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):          1.56e-191
+Time:                        11:20:07   Log-Likelihood:                -1161.8
+No. Observations:                1201   AIC:                             2340.
+Df Residuals:                    1193   BIC:                             2380.
+Df Model:                           7                                         
+Covariance Type:                  HC3                                         
+========================================================================================================
+                                           coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------------
+Intercept                                4.4785      0.126     35.664      0.000       4.232       4.725
+C(category)[T.Blended Scotch Whisky]    -0.2295      0.134     -1.718      0.086      -0.491       0.032
+C(category)[T.Grain Scotch Whisky]      -1.2343      0.226     -5.460      0.000      -1.677      -0.791
+C(category)[T.Single Grain Whisky]      -0.6975      0.156     -4.460      0.000      -1.004      -0.391
+C(category)[T.Single Malt Scotch]        0.1259      0.124      1.016      0.310      -0.117       0.369
+age_c                                    0.9195      0.032     29.063      0.000       0.857       0.982
+score_c                                  0.0229      0.005      4.638      0.000       0.013       0.033
+abv_c                                    0.0280      0.003      8.412      0.000       0.022       0.035
+==============================================================================
+Omnibus:                      274.406   Durbin-Watson:                   1.719
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              988.961
+Skew:                           1.074   Prob(JB):                    1.78e-215
+Kurtosis:                       6.892   Cond. No.                         96.9
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

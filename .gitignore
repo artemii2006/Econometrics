@@ -1,0 +1,67 @@
+# Environments, installed packages and caches
+.venv/
+venv/
+**/vendor/
+**/__pycache__/
+**/.cache/
+**/.mplconfig/
+**/mpl_cache/
+**/queries/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Large/source data stay local; scripts and provenance remain in Git.
+*.zip
+*.gz
+*.pkl
+*.pickle
+*.sqlite
+*.db
+*.xlsx
+*.xls
+*.pdf
+work/**
+!work/**/
+!work/**/*.py
+!work/**/*.md
+!work/**/*.jl
+work/elp_refinement/Notes.md
+work/elp_refinement/ldt_extract.jl
+
+# Word-/person-level extracts are generated locally.
+outputs/**/*.csv
+!outputs/**/*comparison*.csv
+!outputs/**/comparison.csv
+!outputs/**/*coefficients*.csv
+!outputs/**/model_metrics.csv
+!outputs/**/vif*.csv
+!outputs/**/selected_vif.csv
+!outputs/**/age_contrasts*.csv
+!outputs/**/age_price_contrasts.csv
+!outputs/**/conditional_neighbor_contrasts.csv
+!outputs/**/neighbor_contrasts.csv
+!outputs/**/neighbor_frequency_support.csv
+!outputs/**/women_conditional_peaks.csv
+!outputs/**/quadratic_peaks.csv
+!outputs/**/sample_sensitivity.csv
+!outputs/**/sensitivity.csv
+!outputs/**/training_cross_validation.csv
+!outputs/**/US_norms_sensitivity.csv
+!outputs/**/bins_*.csv
+!outputs/**/before_after_*.csv
+!outputs/**/residual_pattern_summary.csv
+!outputs/**/residual_POS.csv
+outputs/**/*_log.txt
+outputs/**/run_log.txt
+outputs/**/trial_log.txt
+
+# Deliberately keep downloaded survey/interview data and third-party texts private.
+data/
+
+# Keep these exclusions after the work/ source-code exceptions as well.
+**/vendor/
+**/__pycache__/
+**/queries/

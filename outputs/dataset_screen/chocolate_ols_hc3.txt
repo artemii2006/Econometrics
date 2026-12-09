@@ -1,0 +1,80 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                 target   R-squared:                       0.141
+Model:                            OLS   Adj. R-squared:                  0.111
+Method:                 Least Squares   F-statistic:                     3.940
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):           1.10e-19
+Time:                        10:58:00   Log-Likelihood:                -932.47
+No. Observations:                1659   AIC:                             1979.
+Df Residuals:                    1602   BIC:                             2288.
+Df Model:                          56                                         
+Covariance Type:                  HC3                                         
+===========================================================================================================
+                                              coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------------------
+const                                       3.3792      0.095     35.748      0.000       3.194       3.565
+num__cocoa_centered                        -0.0261      0.013     -1.965      0.050      -0.052   -4.65e-05
+num__cocoa_squared                         -0.0958      0.016     -5.868      0.000      -0.128      -0.064
+num__year_centered                          0.0436      0.014      3.110      0.002       0.016       0.071
+num__local_company                         -0.0210      0.024     -0.885      0.376      -0.067       0.026
+cat__bean_country_Bolivia                  -0.0155      0.080     -0.194      0.846      -0.172       0.141
+cat__bean_country_Brazil                    0.0063      0.091      0.069      0.945      -0.173       0.185
+cat__bean_country_Colombia                  0.0330      0.110      0.299      0.765      -0.183       0.249
+cat__bean_country_Costa Rica               -0.0127      0.089     -0.142      0.887      -0.188       0.163
+cat__bean_country_Dominican Republic        0.0387      0.064      0.609      0.543      -0.086       0.163
+cat__bean_country_Ecuador                   0.0288      0.070      0.409      0.683      -0.109       0.167
+cat__bean_country_Ghana                    -0.0636      0.146     -0.436      0.663      -0.350       0.223
+cat__bean_country_Grenada                  -0.2369      0.119     -1.998      0.046      -0.469      -0.004
+cat__bean_country_Guatemala                 0.1178      0.091      1.290      0.197      -0.061       0.297
+cat__bean_country_Honduras                  0.1786      0.103      1.733      0.083      -0.023       0.381
+cat__bean_country_Indonesia                 0.0180      0.127      0.141      0.888      -0.231       0.267
+cat__bean_country_Jamaica                  -0.0679      0.117     -0.578      0.563      -0.298       0.162
+cat__bean_country_Madagascar                0.0205      0.063      0.326      0.744      -0.103       0.144
+cat__bean_country_Mexico                   -0.2599      0.102     -2.536      0.011      -0.461      -0.059
+cat__bean_country_Nicaragua                -0.0128      0.080     -0.160      0.873      -0.170       0.144
+cat__bean_country_Papua New Guinea          0.0470      0.093      0.508      0.612      -0.135       0.229
+cat__bean_country_Peru                     -0.0654      0.071     -0.921      0.357      -0.205       0.074
+cat__bean_country_Sao Tome & Principe       0.0050      0.171      0.029      0.977      -0.330       0.340
+cat__bean_country_Tanzania                 -0.0272      0.096     -0.284      0.777      -0.216       0.161
+cat__bean_country_Trinidad-Tobago          -0.0673      0.085     -0.788      0.431      -0.235       0.100
+cat__bean_country_U.S.A.                    0.1417      0.119      1.188      0.235      -0.092       0.376
+cat__bean_country_Venezuela                 0.0079      0.065      0.122      0.903      -0.119       0.135
+cat__bean_country_Vietnam                   0.0416      0.080      0.522      0.601      -0.115       0.198
+cat__bean_country_infrequent_sklearn       -0.0966      0.070     -1.375      0.169      -0.234       0.041
+cat__company_country_Austria               -0.0600      0.103     -0.581      0.561      -0.262       0.142
+cat__company_country_Belgium               -0.0378      0.124     -0.304      0.761      -0.282       0.206
+cat__company_country_Brazil                 0.1265      0.144      0.881      0.379      -0.155       0.408
+cat__company_country_Canada                -0.0252      0.074     -0.340      0.734      -0.171       0.120
+cat__company_country_Colombia              -0.1524      0.171     -0.892      0.373      -0.488       0.183
+cat__company_country_Denmark               -0.0795      0.130     -0.613      0.540      -0.334       0.175
+cat__company_country_Ecuador               -0.0745      0.126     -0.589      0.556      -0.323       0.173
+cat__company_country_France                 0.0221      0.079      0.278      0.781      -0.134       0.178
+cat__company_country_Germany               -0.1328      0.097     -1.370      0.171      -0.323       0.057
+cat__company_country_Hungary               -0.1587      0.114     -1.397      0.163      -0.382       0.064
+cat__company_country_Italy                 -0.0218      0.105     -0.208      0.835      -0.228       0.184
+cat__company_country_Japan                 -0.3125      0.115     -2.710      0.007      -0.539      -0.086
+cat__company_country_Madagascar            -0.1555      0.148     -1.052      0.293      -0.445       0.134
+cat__company_country_New Zealand           -0.1178      0.121     -0.978      0.328      -0.354       0.119
+cat__company_country_Peru                  -0.3129      0.158     -1.982      0.048      -0.623      -0.003
+cat__company_country_Spain                  0.0977      0.118      0.830      0.407      -0.133       0.329
+cat__company_country_Switzerland            0.0670      0.103      0.653      0.514      -0.134       0.268
+cat__company_country_U.K.                  -0.1938      0.081     -2.389      0.017      -0.353      -0.035
+cat__company_country_U.S.A.                -0.1855      0.067     -2.768      0.006      -0.317      -0.054
+cat__company_country_Venezuela             -0.1248      0.139     -0.896      0.370      -0.398       0.148
+cat__company_country_infrequent_sklearn    -0.1211      0.076     -1.585      0.113      -0.271       0.029
+cat__bean_type_Criollo, Trinitario         -0.0072      0.084     -0.085      0.932      -0.172       0.158
+cat__bean_type_Forastero                   -0.0870      0.094     -0.925      0.355      -0.271       0.097
+cat__bean_type_Forastero (Arriba)          -0.2834      0.108     -2.629      0.009      -0.495      -0.072
+cat__bean_type_Forastero (Nacional)         0.0769      0.073      1.056      0.291      -0.066       0.220
+cat__bean_type_Missing                     -0.0961      0.045     -2.124      0.034      -0.185      -0.007
+cat__bean_type_Trinitario                  -0.0062      0.049     -0.125      0.900      -0.103       0.090
+cat__bean_type_infrequent_sklearn           0.0409      0.067      0.614      0.539      -0.090       0.172
+==============================================================================
+Omnibus:                       24.447   Durbin-Watson:                   1.520
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               25.449
+Skew:                          -0.279   Prob(JB):                     2.98e-06
+Kurtosis:                       3.239   Cond. No.                         42.9
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

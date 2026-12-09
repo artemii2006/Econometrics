@@ -1,0 +1,25 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                      y   R-squared:                       0.705
+Model:                            OLS   Adj. R-squared:                  0.705
+Method:                 Least Squares   F-statistic:                 1.015e+04
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):               0.00
+Time:                        11:46:08   Log-Likelihood:                 87.416
+No. Observations:               20040   AIC:                            -170.8
+Df Residuals:                   20038   BIC:                            -155.0
+Df Model:                           1                                         
+Covariance Type:              cluster                                         
+===============================================================================
+                  coef    std err          t      P>|t|      [0.025      0.975]
+-------------------------------------------------------------------------------
+Intercept       4.0949      0.013    309.382      0.000       4.069       4.121
+C(Sex)[T.M]     0.7729      0.008    100.767      0.000       0.758       0.788
+==============================================================================
+Omnibus:                      552.721   Durbin-Watson:                   1.382
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              855.472
+Skew:                          -0.276   Prob(JB):                    1.72e-186
+Kurtosis:                       3.849   Cond. No.                         3.06
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)

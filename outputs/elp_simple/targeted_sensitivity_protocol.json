@@ -1,0 +1,7 @@
+{
+  "forms": {
+    "pairwise_16": "y ~ f+l+aoa+p+n+dist+cd+f:n+p:n+I(f**2)+I(l**2)+I(aoa**2)+I(p**2)+f:l+f:aoa",
+    "pairwise_distance_17": "y ~ f+l+aoa+p+n+dist+cd+f:n+p:n+I(f**2)+I(l**2)+I(aoa**2)+I(p**2)+f:l+f:aoa+I(dist**2)"
+  },
+  "reason": "Compact hypothesis coefficients change with specification; retain frequency-length and frequency-AoA controls present in the rich model, and curvature in OLD20 supported by the prior residual audit. Added after initial compact results; exploratory. Same development CV, no p-value selection."
+}

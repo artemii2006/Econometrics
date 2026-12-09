@@ -1,0 +1,11 @@
+{
+  "name": "wordfreq_with_CD",
+  "formula": "y ~ f+l+aoa+p+n+dist+cd+f:n+p:n+I(f**2)+I(l**2)+I(aoa**2)+I(p**2)",
+  "n": 22735,
+  "train_n": 18198,
+  "test_n": 4537,
+  "term": "f:n",
+  "moderator_term": "p:n",
+  "parameters": 14,
+  "selection": "Prespecified controlled replacement, not selected by metrics."
+}

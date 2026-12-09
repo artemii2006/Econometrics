@@ -1,0 +1,28 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:              log_price   R-squared:                       0.702
+Model:                            OLS   Adj. R-squared:                  0.701
+Method:                 Least Squares   F-statistic:                     97.21
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):           1.07e-26
+Time:                        11:20:08   Log-Likelihood:                -867.34
+No. Observations:                 879   AIC:                             1745.
+Df Residuals:                     874   BIC:                             1769.
+Df Model:                           4                                         
+Covariance Type:              cluster                                         
+=====================================================================================
+                        coef    std err          z      P>|z|      [0.025      0.975]
+-------------------------------------------------------------------------------------
+Intercept             4.4966      0.036    124.630      0.000       4.426       4.567
+log_age_c             1.1942      0.084     14.212      0.000       1.029       1.359
+I(log_age_c ** 2)     1.5603      0.153     10.166      0.000       1.260       1.861
+score_c               0.0270      0.007      3.885      0.000       0.013       0.041
+abv_c                 0.0265      0.004      6.010      0.000       0.018       0.035
+==============================================================================
+Omnibus:                      161.621   Durbin-Watson:                   1.667
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              591.006
+Skew:                           0.841   Prob(JB):                    4.62e-129
+Kurtosis:                       6.648   Cond. No.                         29.3
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)

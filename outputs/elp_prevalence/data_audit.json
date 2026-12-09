@@ -1,0 +1,43 @@
+{
+  "source_article": "https://doi.org/10.3758/s13428-018-1077-9",
+  "norms_download": "https://static-content.springer.com/esm/art%3A10.3758%2Fs13428-018-1077-9/MediaObjects/13428_2018_1077_MOESM2_ESM.xlsx",
+  "norms_sha256": "3b2cbee33f7a4eab50e71a7a09461fe28c32bb16c53435327b94cf7b951b76af",
+  "published_n_words": 61858,
+  "downloaded_rows": 61855,
+  "excluded_ambiguous_casefold_keys": [
+    "false",
+    "true"
+  ],
+  "original_elp_n": 31008,
+  "exact_matched_n": 22789,
+  "unmatched_n": 8219,
+  "match_rule": "Whitespace trim and Unicode casefold; ambiguous keys excluded; no stemming, lemmatization or imputation.",
+  "scale": "prev = normal quantile(0.005 + 0.99*Pknown); an independent estimate, not ELP accuracy.",
+  "excluded_external_columns": [
+    "I_Mean_RT",
+    "I_Zscore",
+    "I_Mean_Accuracy",
+    "Prev_ELP_LDT"
+  ],
+  "coverage_fraction": 0.7349393704850361,
+  "prevalence_summary": {
+    "count": 22789.0,
+    "mean": 1.9291661664289272,
+    "std": 0.5374597521844193,
+    "min": -0.9332357612806315,
+    "25%": 1.6448536269514753,
+    "50%": 2.1068924460830787,
+    "75%": 2.326820683563103,
+    "max": 2.5758293035489
+  },
+  "nobs_summary": {
+    "count": 22789.0,
+    "mean": 401.8989424722454,
+    "std": 25.326083210934154,
+    "min": 129.0,
+    "25%": 386.0,
+    "50%": 402.0,
+    "75%": 418.0,
+    "max": 622.0
+  }
+}

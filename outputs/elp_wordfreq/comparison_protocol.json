@@ -1,0 +1,22 @@
+{
+  "configs": {
+    "SUBTLEX_with_CD": [
+      "subtlex_f",
+      "y ~ f+l+aoa+p+n+dist+cd+f:n+p:n+I(f**2)+I(l**2)+I(aoa**2)+I(p**2)"
+    ],
+    "wordfreq_with_CD": [
+      "wf_f",
+      "y ~ f+l+aoa+p+n+dist+cd+f:n+p:n+I(f**2)+I(l**2)+I(aoa**2)+I(p**2)"
+    ],
+    "SUBTLEX_without_CD": [
+      "subtlex_f",
+      "y ~ f+l+aoa+p+n+dist+f:n+p:n+I(f**2)+I(l**2)+I(aoa**2)+I(p**2)"
+    ],
+    "wordfreq_without_CD": [
+      "wf_f",
+      "y ~ f+l+aoa+p+n+dist+f:n+p:n+I(f**2)+I(l**2)+I(aoa**2)+I(p**2)"
+    ]
+  },
+  "primary": "wordfreq_with_CD",
+  "design": "Same matched words, outcome, old split and CV folds; replace frequency only. No selection by p-values or predictive metrics. Removal of subtitle contextual diversity is a separate sensitivity. Old holdout already inspected; exploratory comparison."
+}

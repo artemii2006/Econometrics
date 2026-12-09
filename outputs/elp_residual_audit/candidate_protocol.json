@@ -1,0 +1,18 @@
+{
+  "forms": {
+    "original": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+bs(aoa,df=4):bs(Length,df=4)+f:n",
+    "distance": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+bs(aoa,df=4):bs(Length,df=4)+f:n+bs(OLD,df=4)",
+    "context_diversity": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+bs(aoa,df=4):bs(Length,df=4)+f:n+bs(cd,df=4)",
+    "distance_context": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+bs(aoa,df=4):bs(Length,df=4)+f:n+bs(OLD,df=4)+bs(cd,df=4)",
+    "lexical_controls": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+bs(aoa,df=4):bs(Length,df=4)+f:n+bs(OLD,df=4)+bs(cd,df=4)+bs(pn,knots=(1,),lower_bound=0,upper_bound=4)+C(pos_group)",
+    "distance_length": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+bs(aoa,df=4):bs(Length,df=4)+f:n+bs(OLD,df=4)+bs(cd,df=4)+bs(pn,knots=(1,),lower_bound=0,upper_bound=4)+C(pos_group)+bs(OLD,df=4):bs(Length,df=4)",
+    "context_frequency": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+bs(aoa,df=4):bs(Length,df=4)+f:n+bs(OLD,df=4)+bs(cd,df=4)+bs(pn,knots=(1,),lower_bound=0,upper_bound=4)+C(pos_group)+bs(OLD,df=4):bs(Length,df=4)+bs(cd,df=4):bs(f,df=4)",
+    "compact_polynomial": "y ~ f+I(f**2)+l+I(l**2)+aoa+I(aoa**2)+n+I(n**2)+f:l+f:aoa+l:aoa+f:n+NSyll+NMorph+OLD+I(OLD**2)+cd+I(cd**2)+pn+C(pos_group)"
+  },
+  "selection": "Highest 5-fold development family-grouped CV R2, not RESET. Candidates are exploratory and motivated by development OOF residual plots. Prior holdout is reused and cannot be treated as independent confirmation.",
+  "excluded_controls": [
+    "I_Mean_Accuracy",
+    "Obs"
+  ],
+  "reason_excluded": "These are behavioral outcomes / correct-response counts from the same experiment."
+}

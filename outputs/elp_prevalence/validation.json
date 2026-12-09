@@ -1,0 +1,11 @@
+{
+  "one_to_one_unambiguous_exact_join": true,
+  "scale_formula_verified_to_1e_10": true,
+  "matched_words": 22789,
+  "participant_check_trials": 644770,
+  "word_index_remapping_verified_against_actual_word_strings": true,
+  "old_family_holdout_separation_preserved": true,
+  "ELP_derived_external_columns_excluded": true,
+  "RESET_remains_rejected_at_5pct": true,
+  "original_interaction_not_significant_with_knownness_moderator_in_both_word_and_trial_checks": true
+}

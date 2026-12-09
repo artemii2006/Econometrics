@@ -1,0 +1,750 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>ELP — регрессия</title><style>body{font:16px/1.5 system-ui;max-width:1300px;margin:40px auto;padding:0 24px;color:#1c2936}table{border-collapse:collapse;font-size:13px}td,th{padding:7px;border:1px solid #ddd}pre{white-space:pre-wrap;background:#f3f5f7;padding:15px}</style><h1>ELP: время распознавания, соседство и частотность</h1><h2>Главные результаты</h2><p>Базовые словесные характеристики объясняют около 54% вариации логарифма среднего RT на отложенных семействах слов. После добавления возраста усвоения, числа слогов и морфем на подвыборке с этими признаками — около 60%. Нельзя приписывать всю разницу дополнительным регрессорам: таблица также содержит сравнение на одинаковой подвыборке.</p><p>Взаимодействие орфографического соседства с частотностью положительно и значимо в линейной, квадратичной и гибкой моделях. Условное преимущество слов с большим числом соседей сильнее для редких слов и слабее для частых. Дополнительная объясняющая способность именно взаимодействия мала; большой N позволяет обнаружить небольшой устойчивый сигнал. Возраст усвоения заметно ослабляет величину различий, но взаимодействие сохраняет значимость. Ни положительный результат, ни формальная значимость не являются доказательством причинности.</p><p>Полная выгрузка 40 481 слов из Restricted ELP Lexicon через официальную форму 8 декабря 2026 года. Строки объединены по непересекающимся диапазонам длины и HAL-частоты. Сырые HTML сохранены отдельно; проверены уникальность слов, заголовки таблиц и ожидаемое число строк. Поле Word читается без преобразования слова «null» в пропуск.</p>
+<p>Основная выборка: заполненные положительные среднее RT и SUBTLEX-частота. Пропущенная частота не заменяется нулём. y=ln(I_Mean_RT), f=log10(SUBTLWF), n=Ortho_N/5, l=Length−8. RT — среднее время правильных ответов в миллисекундах; Obs — число соответствующих ответов. Ortho_N — число орфографических соседей (замена одной буквы с сохранением позиции); это не OLD20 и не семантическое сходство.</p>
+<p>Первоначальные модели линейные/квадратичные; гибкие модели — обычная линейная регрессия по B-сплайн-базисам частоты, длины и числа соседей с взаимодействием базисов частоты и длины. Для соседства узел фиксирован на 5 соседях, поскольку квантильный узел попадает на нулевую границу при большом числе слов без соседей и создаёт вырожденный базис. Включены проверки полного ранга и обусловленности основных матриц. В тестируемой модели добавлено f:n. Такой контроль важен: число соседей связано с длиной, а зависимость RT от частоты нелинейна. Исходная проверяемая гипотеза — коэффициент f:n равен нулю. Дополнительные спецификации являются исследовательскими; поправка на поиск по спецификациям не применялась.</p>
+<p>Основные стандартные ошибки HC3 предполагают независимость слов; это приближение, поскольку средние получены с участием пересекающихся наборов испытуемых. Проверка с кластеризацией по приблизительным словообразовательным семействам не устраняет зависимость из-за общих испытуемых. Для строгого учёта этой зависимости нужны данные отдельных ответов и учёт участников и слов.</p>
+<p>Snowball stemming используется только для приблизительной группировки семейств, не как истинный лингвистический разбор. 20% семейств отложены (seed 20261208); пять CV-блоков только внутри оставшейся обучающей части. Разбиения одинаковы для всех основных моделей. Для подвыборок с дополнительными признаками сравниваются модели на одних и тех же словах. Словарь и сплайн-базис заданы по X всей выборки без использования Y. Holdout не использован при оценке прогнозирующих коэффициентов; итоговые коэффициенты для интерпретации оценены на всём аналитическом срезе. Оценки по всей выборке и p-value не являются независимой репликацией на holdout.</p>
+<p>R² приведён для логарифма RT; дополнительно для миллисекунд после обратного преобразования с общей поправкой Дюана, оцененной по обучающим остаткам. Это простая поправка, не гарантирующая условной несмещённости при гетероскедастичности. Взвешивание по Obs не применяется: целевой объект — среднее слово, а не средний ответ. Точность и RT чтения вслух не включаются в регрессоры; точность используется лишь для отдельной проверки устойчивости, меняющей состав слов.</p>
+<p>RESET с HC3 приведён в двух вариантах: квадрат предсказанного значения и совместно квадрат с кубом. Koenker–Breusch–Pagan также является диагностикой. Неотвержение RESET не доказывает правильность модели; HC3 не исправляет неверную форму. Если RESET отвергает и гибкую модель, вывод о стабильном коэффициенте взаимодействия следует ослабить. Число слов не равно числу отдельных экспериментальных ответов. Результаты ассоциативные, не причинные. Варианты регрессии не заменяют независимую проверку новой гипотезы.</p><p><strong>Нерешённая диагностика:</strong> RESET с квадратом предсказания не отвергает модель с возрастом усвоения (p≈0.174), но совместный тест с квадратом и кубом отвергает её (p≈9.53×10⁻¹¹). Расширенный тест отвергает остальные основные спецификации. Модель ещё не следует представлять как окончательно корректную; взаимодействие — исследовательский ассоциативный сигнал.</p><h2>Аудит данных</h2><pre>{
+  &quot;source&quot;: &quot;https://elexicon.wustl.edu/query13/query13.html&quot;,
+  &quot;download&quot;: &quot;2026-12-08&quot;,
+  &quot;source_sha256&quot;: &quot;8b6721e548d20cba06fd040c0946734a276b0cf8802d2ca7327a3ac83edfc620&quot;,
+  &quot;raw_n&quot;: 40481,
+  &quot;raw_columns&quot;: [
+    &quot;Word&quot;,
+    &quot;Length&quot;,
+    &quot;Freq_HAL&quot;,
+    &quot;SUBTLWF&quot;,
+    &quot;SUBTLCD&quot;,
+    &quot;Ortho_N&quot;,
+    &quot;Phono_N&quot;,
+    &quot;OLD&quot;,
+    &quot;Concreteness_Rating&quot;,
+    &quot;Age_Of_Acquisition&quot;,
+    &quot;NPhon&quot;,
+    &quot;NSyll&quot;,
+    &quot;NMorph&quot;,
+    &quot;POS&quot;,
+    &quot;I_Mean_RT&quot;,
+    &quot;I_Zscore&quot;,
+    &quot;I_SD&quot;,
+    &quot;Obs&quot;,
+    &quot;I_Mean_Accuracy&quot;
+  ],
+  &quot;missing&quot;: {
+    &quot;Word&quot;: 0,
+    &quot;Length&quot;: 0,
+    &quot;Freq_HAL&quot;: 0,
+    &quot;SUBTLWF&quot;: 4966,
+    &quot;SUBTLCD&quot;: 4966,
+    &quot;Ortho_N&quot;: 0,
+    &quot;Phono_N&quot;: 0,
+    &quot;OLD&quot;: 1099,
+    &quot;Concreteness_Rating&quot;: 16919,
+    &quot;Age_Of_Acquisition&quot;: 9041,
+    &quot;NPhon&quot;: 70,
+    &quot;NSyll&quot;: 70,
+    &quot;NMorph&quot;: 1127,
+    &quot;POS&quot;: 0,
+    &quot;I_Mean_RT&quot;: 13,
+    &quot;I_Zscore&quot;: 13,
+    &quot;I_SD&quot;: 31,
+    &quot;Obs&quot;: 13,
+    &quot;I_Mean_Accuracy&quot;: 0
+  },
+  &quot;main_n&quot;: 35508,
+  &quot;families_main&quot;: 20218,
+  &quot;no_neighbors_n&quot;: 21030,
+  &quot;minimum_positive_frequency&quot;: 0.02,
+  &quot;n_low_obs_under_20&quot;: 3924,
+  &quot;n_non_alphabetic&quot;: 0,
+  &quot;versions&quot;: {
+    &quot;numpy&quot;: &quot;2.1.3&quot;,
+    &quot;pandas&quot;: &quot;2.2.3&quot;,
+    &quot;scipy&quot;: &quot;1.16.3&quot;,
+    &quot;statsmodels&quot;: &quot;0.14.6&quot;,
+    &quot;scikit-learn&quot;: &quot;1.7.2&quot;,
+    &quot;patsy&quot;: &quot;1.0.2&quot;,
+    &quot;matplotlib&quot;: &quot;3.9.2&quot;,
+    &quot;nltk&quot;: &quot;3.9.2&quot;
+  },
+  &quot;train_n&quot;: 28390,
+  &quot;test_n&quot;: 7118
+}</pre><h2>Качество объяснения и прогноза</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>n</th>
+      <th>parameters</th>
+      <th>r2</th>
+      <th>adj_r2</th>
+      <th>test_n</th>
+      <th>test_r2_log</th>
+      <th>test_r2_ms</th>
+      <th>test_mae_ms</th>
+      <th>cv_r2_log</th>
+      <th>cv_fold_sd</th>
+      <th>model</th>
+      <th>bp_koenker_p</th>
+      <th>reset_hc3_p</th>
+      <th>reset_powers_2_3_hc3_p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>35508</td>
+      <td>2</td>
+      <td>0.408571</td>
+      <td>0.408555</td>
+      <td>7118</td>
+      <td>0.410869</td>
+      <td>0.382844</td>
+      <td>73.813338</td>
+      <td>0.407772</td>
+      <td>0.014534</td>
+      <td>frequency_only</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>35508</td>
+      <td>4</td>
+      <td>0.500325</td>
+      <td>0.500282</td>
+      <td>7118</td>
+      <td>0.504105</td>
+      <td>0.487968</td>
+      <td>67.677433</td>
+      <td>0.499092</td>
+      <td>0.011765</td>
+      <td>linear_additive</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>35508</td>
+      <td>5</td>
+      <td>0.504409</td>
+      <td>0.504353</td>
+      <td>7118</td>
+      <td>0.507051</td>
+      <td>0.490078</td>
+      <td>67.479989</td>
+      <td>0.503421</td>
+      <td>0.011691</td>
+      <td>linear_interaction</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>35508</td>
+      <td>8</td>
+      <td>0.521313</td>
+      <td>0.521219</td>
+      <td>7118</td>
+      <td>0.523867</td>
+      <td>0.503017</td>
+      <td>66.192385</td>
+      <td>0.520287</td>
+      <td>0.013335</td>
+      <td>quadratic_additive</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>35508</td>
+      <td>9</td>
+      <td>0.522172</td>
+      <td>0.522065</td>
+      <td>7118</td>
+      <td>0.524439</td>
+      <td>0.503778</td>
+      <td>66.176369</td>
+      <td>0.521170</td>
+      <td>0.013003</td>
+      <td>quadratic_interaction</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>35508</td>
+      <td>29</td>
+      <td>0.534850</td>
+      <td>0.534483</td>
+      <td>7118</td>
+      <td>0.536056</td>
+      <td>0.516319</td>
+      <td>65.217552</td>
+      <td>0.532559</td>
+      <td>0.014393</td>
+      <td>flexible_additive</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>35508</td>
+      <td>30</td>
+      <td>0.535530</td>
+      <td>0.535151</td>
+      <td>7118</td>
+      <td>0.536356</td>
+      <td>0.516525</td>
+      <td>65.175999</td>
+      <td>0.533157</td>
+      <td>0.014383</td>
+      <td>flexible_interaction</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>35508</td>
+      <td>30</td>
+      <td>0.536328</td>
+      <td>0.535949</td>
+      <td>7118</td>
+      <td>0.536723</td>
+      <td>0.516539</td>
+      <td>65.155579</td>
+      <td>0.534100</td>
+      <td>0.014382</td>
+      <td>flexible_log_neighbor_interaction</td>
+      <td>0.0</td>
+      <td>0.434783</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>35039</td>
+      <td>30</td>
+      <td>0.536181</td>
+      <td>0.535797</td>
+      <td>7029</td>
+      <td>0.536916</td>
+      <td>0.517953</td>
+      <td>64.583409</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>lexical_controls_matched_base</td>
+      <td>NaN</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>35039</td>
+      <td>44</td>
+      <td>0.562204</td>
+      <td>0.561666</td>
+      <td>7029</td>
+      <td>0.567133</td>
+      <td>0.547655</td>
+      <td>62.465171</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>lexical_controls_extended</td>
+      <td>NaN</td>
+      <td>0.000003</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>31008</td>
+      <td>30</td>
+      <td>0.549199</td>
+      <td>0.548777</td>
+      <td>6223</td>
+      <td>0.556637</td>
+      <td>0.536984</td>
+      <td>63.192538</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>aoa_controls_matched_base</td>
+      <td>NaN</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>31008</td>
+      <td>34</td>
+      <td>0.593798</td>
+      <td>0.593365</td>
+      <td>6223</td>
+      <td>0.603660</td>
+      <td>0.586417</td>
+      <td>59.761679</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>aoa_controls_extended</td>
+      <td>NaN</td>
+      <td>0.174373</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>20468</td>
+      <td>30</td>
+      <td>0.580788</td>
+      <td>0.580193</td>
+      <td>4075</td>
+      <td>0.592154</td>
+      <td>0.574907</td>
+      <td>59.952079</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>aoa_concreteness_controls_matched_base</td>
+      <td>NaN</td>
+      <td>0.001317</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>20468</td>
+      <td>36</td>
+      <td>0.612609</td>
+      <td>0.611946</td>
+      <td>4075</td>
+      <td>0.625672</td>
+      <td>0.610946</td>
+      <td>57.581608</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>aoa_concreteness_controls_extended</td>
+      <td>NaN</td>
+      <td>0.009394</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table><h2>Гипотезы и устойчивость</h2><pre>{
+  &quot;linear_interaction&quot;: {
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.017117889031671517,
+      &quot;se&quot;: 0.0009560394261351699,
+      &quot;p&quot;: 1.0778885511842231e-71,
+      &quot;ci_low&quot;: 0.015244051756446584,
+      &quot;ci_high&quot;: 0.01899172630689645
+    },
+    &quot;approx_family_cluster&quot;: {
+      &quot;coefficient&quot;: 0.017117889031671517,
+      &quot;se&quot;: 0.0009731204267651438,
+      &quot;p&quot;: 9.439858720926088e-69,
+      &quot;ci_low&quot;: 0.015210572995211835,
+      &quot;ci_high&quot;: 0.0190252050681312
+    }
+  },
+  &quot;quadratic_interaction&quot;: {
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.010344465024893144,
+      &quot;se&quot;: 0.0012504839033536735,
+      &quot;p&quot;: 1.3132246147170155e-16,
+      &quot;ci_low&quot;: 0.007893516574319944,
+      &quot;ci_high&quot;: 0.012795413475466344
+    },
+    &quot;approx_family_cluster&quot;: {
+      &quot;coefficient&quot;: 0.010344465024893144,
+      &quot;se&quot;: 0.0012655026403227327,
+      &quot;p&quot;: 3.152324242887118e-16,
+      &quot;ci_low&quot;: 0.007864079849860588,
+      &quot;ci_high&quot;: 0.0128248501999257
+    }
+  },
+  &quot;flexible_interaction&quot;: {
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.01093283629726874,
+      &quot;se&quot;: 0.0013372048599114325,
+      &quot;p&quot;: 2.9369630127471797e-16,
+      &quot;ci_low&quot;: 0.008311914771842333,
+      &quot;ci_high&quot;: 0.013553757822695148
+    },
+    &quot;approx_family_cluster&quot;: {
+      &quot;coefficient&quot;: 0.01093283629726874,
+      &quot;se&quot;: 0.0013408773675397739,
+      &quot;p&quot;: 3.739808038572035e-16,
+      &quot;ci_low&quot;: 0.008304716656890783,
+      &quot;ci_high&quot;: 0.013560955937646698
+    }
+  },
+  &quot;lexical_controls_matched_base&quot;: {
+    &quot;n&quot;: 35039,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.010467707919182409,
+      &quot;se&quot;: 0.0013455151943956906,
+      &quot;p&quot;: 7.269529737210815e-15,
+      &quot;ci_low&quot;: 0.007830498138166855,
+      &quot;ci_high&quot;: 0.013104917700197963
+    }
+  },
+  &quot;lexical_controls_extended&quot;: {
+    &quot;n&quot;: 35039,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.012675436239593168,
+      &quot;se&quot;: 0.0013586128101287977,
+      &quot;p&quot;: 1.0618108785784416e-20,
+      &quot;ci_low&quot;: 0.010012555131740725,
+      &quot;ci_high&quot;: 0.015338317347445611
+    }
+  },
+  &quot;aoa_controls_matched_base&quot;: {
+    &quot;n&quot;: 31008,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.01114766982756206,
+      &quot;se&quot;: 0.001370335160777987,
+      &quot;p&quot;: 4.119549880680308e-16,
+      &quot;ci_low&quot;: 0.008461812912437205,
+      &quot;ci_high&quot;: 0.013833526742686914
+    }
+  },
+  &quot;aoa_controls_extended&quot;: {
+    &quot;n&quot;: 31008,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.0076253203868851495,
+      &quot;se&quot;: 0.001351443750656051,
+      &quot;p&quot;: 1.6774340591118934e-08,
+      &quot;ci_low&quot;: 0.00497649063559929,
+      &quot;ci_high&quot;: 0.010274150138171009
+    }
+  },
+  &quot;aoa_concreteness_controls_matched_base&quot;: {
+    &quot;n&quot;: 20468,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.009925697229103324,
+      &quot;se&quot;: 0.0015521382078540246,
+      &quot;p&quot;: 1.607008290798492e-10,
+      &quot;ci_low&quot;: 0.006883506341709436,
+      &quot;ci_high&quot;: 0.012967888116497212
+    }
+  },
+  &quot;aoa_concreteness_controls_extended&quot;: {
+    &quot;n&quot;: 20468,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.007190569326104096,
+      &quot;se&quot;: 0.0015688890776545253,
+      &quot;p&quot;: 4.578621443217279e-06,
+      &quot;ci_low&quot;: 0.004115546733901226,
+      &quot;ci_high&quot;: 0.010265591918306966
+    }
+  },
+  &quot;letters_only&quot;: {
+    &quot;n&quot;: 35508,
+    &quot;r2&quot;: 0.5355304602487556,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.01093283629726874,
+      &quot;se&quot;: 0.0013372048599114325,
+      &quot;p&quot;: 2.9369630127471797e-16,
+      &quot;ci_low&quot;: 0.008311914771842333,
+      &quot;ci_high&quot;: 0.013553757822695148
+    },
+    &quot;reset_hc3_p&quot;: 1.869198285274493e-11
+  },
+  &quot;at_least_20_responses&quot;: {
+    &quot;n&quot;: 31584,
+    &quot;r2&quot;: 0.5550087332845823,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.006727452139077134,
+      &quot;se&quot;: 0.0013365199488854357,
+      &quot;p&quot;: 4.814563158630901e-07,
+      &quot;ci_low&quot;: 0.00410787303926168,
+      &quot;ci_high&quot;: 0.009347031238892588
+    },
+    &quot;reset_hc3_p&quot;: 0.0002785940660010299
+  },
+  &quot;accuracy_at_least_80pct&quot;: {
+    &quot;n&quot;: 27149,
+    &quot;r2&quot;: 0.57709725249831,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.0040983539834676995,
+      &quot;se&quot;: 0.001418232702583511,
+      &quot;p&quot;: 0.0038553444387685897,
+      &quot;ci_low&quot;: 0.0013186178864040177,
+      &quot;ci_high&quot;: 0.006878090080531382
+    },
+    &quot;reset_hc3_p&quot;: 0.057830910784162005
+  },
+  &quot;length_4_8&quot;: {
+    &quot;n&quot;: 21817,
+    &quot;r2&quot;: 0.44297781167051464,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.01355117462320138,
+      &quot;se&quot;: 0.0015264316843453688,
+      &quot;p&quot;: 6.826826551918557e-19,
+      &quot;ci_low&quot;: 0.010559368521884457,
+      &quot;ci_high&quot;: 0.016542980724518302
+    },
+    &quot;reset_hc3_p&quot;: 5.836046046295181e-15
+  },
+  &quot;log_neighbor_count&quot;: {
+    &quot;n&quot;: 35508,
+    &quot;r2&quot;: 0.5363284715956176,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.013259123513545964,
+      &quot;se&quot;: 0.0011576452627867914,
+      &quot;p&quot;: 2.257635865237678e-30,
+      &quot;ci_low&quot;: 0.010990138798483852,
+      &quot;ci_high&quot;: 0.015528108228608076
+    },
+    &quot;reset_hc3_p&quot;: 0.43478335933670675
+  },
+  &quot;standardized_rt&quot;: {
+    &quot;n&quot;: 35508,
+    &quot;r2&quot;: 0.5585616613787991,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.03516471148207699,
+      &quot;se&quot;: 0.0032874338672516973,
+      &quot;p&quot;: 1.0546151264348111e-26,
+      &quot;ci_low&quot;: 0.028721341102263664,
+      &quot;ci_high&quot;: 0.041608081861890314
+    },
+    &quot;reset_hc3_p&quot;: 2.9419885415192424e-14
+  },
+  &quot;spline_6df&quot;: {
+    &quot;n&quot;: 35508,
+    &quot;r2&quot;: 0.5367919838898114,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.01117865502357757,
+      &quot;se&quot;: 0.001334954082778999,
+      &quot;p&quot;: 5.578354730802036e-17,
+      &quot;ci_low&quot;: 0.008562145021330732,
+      &quot;ci_high&quot;: 0.013795165025824407
+    },
+    &quot;reset_hc3_p&quot;: 7.442805165744026e-09
+  },
+  &quot;raw_rt_ms&quot;: {
+    &quot;n&quot;: 35508,
+    &quot;r2&quot;: 0.5151712743965731,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 9.41435024807656,
+      &quot;se&quot;: 0.9760440718905257,
+      &quot;p&quot;: 5.1402794111377385e-22,
+      &quot;ci_low&quot;: 7.5013038671711305,
+      &quot;ci_high&quot;: 11.32739662898199
+    },
+    &quot;reset_hc3_p&quot;: 1.3621944901288714e-08
+  },
+  &quot;HAL_all_words&quot;: {
+    &quot;n&quot;: 40468,
+    &quot;r2&quot;: 0.5561057787552388,
+    &quot;HC3&quot;: {
+      &quot;coefficient&quot;: 0.008244311207195473,
+      &quot;se&quot;: 0.0014432242096603313,
+      &quot;p&quot;: 1.1137698535175015e-08,
+      &quot;ci_low&quot;: 0.005415591756261224,
+      &quot;ci_high&quot;: 0.011073030658129722
+    },
+    &quot;note&quot;: &quot;Different frequency units and coverage; coefficients not directly comparable.&quot;
+  }
+}</pre><h2>Соседство: условные различия в процентах</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>frequency_per_million</th>
+      <th>length</th>
+      <th>neighbors_from</th>
+      <th>neighbors_to</th>
+      <th>percent</th>
+      <th>ci_low</th>
+      <th>ci_high</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>quadratic_interaction</td>
+      <td>0.1</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-5.900</td>
+      <td>-6.367</td>
+      <td>-5.432</td>
+    </tr>
+    <tr>
+      <td>quadratic_interaction</td>
+      <td>1.0</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-4.922</td>
+      <td>-5.291</td>
+      <td>-4.552</td>
+    </tr>
+    <tr>
+      <td>quadratic_interaction</td>
+      <td>10.0</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-3.933</td>
+      <td>-4.335</td>
+      <td>-3.530</td>
+    </tr>
+    <tr>
+      <td>quadratic_interaction</td>
+      <td>100.0</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-2.934</td>
+      <td>-3.482</td>
+      <td>-2.384</td>
+    </tr>
+    <tr>
+      <td>flexible_interaction</td>
+      <td>0.1</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-6.289</td>
+      <td>-6.793</td>
+      <td>-5.782</td>
+    </tr>
+    <tr>
+      <td>flexible_interaction</td>
+      <td>1.0</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-5.259</td>
+      <td>-5.655</td>
+      <td>-4.861</td>
+    </tr>
+    <tr>
+      <td>flexible_interaction</td>
+      <td>10.0</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-4.218</td>
+      <td>-4.642</td>
+      <td>-3.792</td>
+    </tr>
+    <tr>
+      <td>flexible_interaction</td>
+      <td>100.0</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-3.165</td>
+      <td>-3.741</td>
+      <td>-2.585</td>
+    </tr>
+    <tr>
+      <td>aoa_controls_extended</td>
+      <td>0.1</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-2.528</td>
+      <td>-3.076</td>
+      <td>-1.977</td>
+    </tr>
+    <tr>
+      <td>aoa_controls_extended</td>
+      <td>1.0</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-1.782</td>
+      <td>-2.211</td>
+      <td>-1.350</td>
+    </tr>
+    <tr>
+      <td>aoa_controls_extended</td>
+      <td>10.0</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-1.030</td>
+      <td>-1.478</td>
+      <td>-0.579</td>
+    </tr>
+    <tr>
+      <td>aoa_controls_extended</td>
+      <td>100.0</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-0.272</td>
+      <td>-0.870</td>
+      <td>0.329</td>
+    </tr>
+    <tr>
+      <td>aoa_concreteness_controls_extended</td>
+      <td>0.1</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-2.927</td>
+      <td>-3.601</td>
+      <td>-2.248</td>
+    </tr>
+    <tr>
+      <td>aoa_concreteness_controls_extended</td>
+      <td>1.0</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-2.226</td>
+      <td>-2.752</td>
+      <td>-1.698</td>
+    </tr>
+    <tr>
+      <td>aoa_concreteness_controls_extended</td>
+      <td>10.0</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-1.521</td>
+      <td>-2.044</td>
+      <td>-0.994</td>
+    </tr>
+    <tr>
+      <td>aoa_concreteness_controls_extended</td>
+      <td>100.0</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>-0.810</td>
+      <td>-1.486</td>
+      <td>-0.130</td>
+    </tr>
+  </tbody>
+</table><h2>Поддержка сравнения в данных: слова длиной 4–6 букв</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Ortho_N</th>
+      <th>0</th>
+      <th>1-4</th>
+      <th>5+</th>
+    </tr>
+    <tr>
+      <th>frequency_band</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>&lt;0.3</th>
+      <td>624</td>
+      <td>926</td>
+      <td>305</td>
+    </tr>
+    <tr>
+      <th>0.3-3</th>
+      <td>1156</td>
+      <td>2114</td>
+      <td>1032</td>
+    </tr>
+    <tr>
+      <th>3-30</th>
+      <td>643</td>
+      <td>1452</td>
+      <td>1002</td>
+    </tr>
+    <tr>
+      <th>&gt;=30</th>
+      <td>177</td>
+      <td>493</td>
+      <td>510</td>
+    </tr>
+  </tbody>
+</table><h2>Графики</h2><img src="regression_charts.png" style="width:100%"><p>Источники: <a href="https://elexicon.wustl.edu/query13/query13.html">официальная форма ELP</a>; <a href="https://elexicon.wustl.edu/documents/userguide.pdf">публикация с описанием исследования</a>; <a href="https://elexicon.wustl.edu/desc/subtlwf.html">частотность</a>; <a href="https://elexicon.wustl.edu/desc/ortho_n.html">соседство</a>. Данные предназначены для некоммерческих исследований; ограничения использования см. на сайте ELP.</p></html>

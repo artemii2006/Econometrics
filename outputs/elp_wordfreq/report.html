@@ -1,0 +1,158 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>ELP — wordfreq</title><style>body{font:16px/1.5 system-ui;max-width:1300px;margin:40px auto;padding:0 24px;color:#1c2936}table{border-collapse:collapse;font-size:12px}td,th{padding:7px;border:1px solid #ddd}pre{white-space:pre-wrap;background:#f3f5f7;padding:15px}</style><h1>ELP: замена частотности на wordfreq</h1><p><strong>Итог:</strong> wordfreq немного улучшает прогноз компактной модели и заметно снижает коллинеарность частотности с SUBTLCD. RESET продолжает отвергать форму. Взаимодействие частоты с соседством значимо в этой компактной спецификации, взаимодействие известности с соседством — нет на уровне 5%. Это подчёркивает зависимость содержательных выводов от измерения частоты.</p>
+<h2>Источник частот и покрытие</h2><p>wordfreq 3.1.1, английский large wordlist. Это сводная база с несколькими типами источников, включая SUBTLEX; она не является полностью независимым от субтитров корпусом и не представляет только американский английский. Документация проекта описывает снимок употребления примерно до 2021 года; временная и популяционная сопоставимость с ELP ограничена.</p><p>Найдены точные словарные записи для 22 735 из 22 789 слов. 54 ненайденных слова исключены из ОБЕИХ моделей; нулевой ответ wordfreq не трактуется как реальная нулевая частотность. Использованы однословные алфавитные стимулы, без лемматизации. Шкала wordfreq Zipf−3 даёт log10 частоты на миллион — ту же шкалу, что log10 SUBTLWF. Список точных частот и пропусков приложен.</p>
+<h2>Честное сравнение</h2><p>Основное сравнение заранее определено: та же 14-параметрическая форма, те же слова, y=log среднего правильного RT, прежние семейные train/holdout-метки, одинаковые CV-блоки; заменяется только частота во всех её членах (главный эффект, квадрат, взаимодействие). Известность, длина, возраст усвоения, соседство, OLD20 и SUBTLCD сохранены. Выбор новой модели не делался по p-value или качеству. Старый holdout уже использовался ранее и не является независимым подтверждением.</p><p>SUBTLCD остаётся процентом фильмов SUBTLEX, содержащих слово. wordfreq не предоставляет замену этому документному показателю. Поэтому отдельно сопоставлены две 13-параметрические модели без SUBTLCD. Эти чувствительности не следует смешивать с основной заменой частоты.</p>
+<h2>Качество и RESET</h2><p>На совпавших словах SUBTLEX: CV R²=0.6553, старый holdout R²=0.6635, MAE=56.61 мс. wordfreq: CV R²=0.6612, holdout R²=0.6689, MAE=56.13 мс. Улучшение небольшое; не заявляется доказанное превосходство по новому независимому тесту. Без SUBTLCD wordfreq даёт почти то же качество: CV R²=0.6608, holdout R²=0.6680, MAE=56.26 мс.</p><p>R² относится к log среднего RT; миллисекунды восстановлены с общей поправкой Дюана только по обучающим остаткам. Это простая поправка, не гарантирующая условной несмещённости при гетероскедастичности. Расширенный RESET с HC3 (квадрат + куб предсказания) отвергает все четыре спецификации. Для основной wordfreq-модели p≈2.44×10⁻²¹. Не считать уменьшение или увеличение p мерой размера ошибки формы.</p>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>parameters</th>
+      <th>n</th>
+      <th>r2</th>
+      <th>cv_r2</th>
+      <th>cv_fold_sd</th>
+      <th>test_r2_log</th>
+      <th>test_mae_ms</th>
+      <th>reset_2_3_HC3_p</th>
+      <th>reset_2_3_family_p</th>
+      <th>frequency_neighbor_coefficient</th>
+      <th>frequency_neighbor_se_HC3</th>
+      <th>frequency_neighbor_p_HC3</th>
+      <th>knownness_neighbor_coefficient</th>
+      <th>knownness_neighbor_se_HC3</th>
+      <th>knownness_neighbor_p_HC3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SUBTLEX_with_CD</td>
+      <td>14</td>
+      <td>22735</td>
+      <td>0.657677</td>
+      <td>0.655316</td>
+      <td>0.0112874</td>
+      <td>0.663504</td>
+      <td>56.6107</td>
+      <td>2.35733e-19</td>
+      <td>1.75093e-19</td>
+      <td>0.00441638</td>
+      <td>0.00132166</td>
+      <td>0.000833119</td>
+      <td>0.0108826</td>
+      <td>0.00290317</td>
+      <td>0.000177876</td>
+    </tr>
+    <tr>
+      <td>wordfreq_with_CD</td>
+      <td>14</td>
+      <td>22735</td>
+      <td>0.663474</td>
+      <td>0.661177</td>
+      <td>0.0122243</td>
+      <td>0.66885</td>
+      <td>56.1349</td>
+      <td>2.44003e-21</td>
+      <td>1.47507e-21</td>
+      <td>0.0071774</td>
+      <td>0.00143529</td>
+      <td>5.71307e-07</td>
+      <td>0.00539709</td>
+      <td>0.00297395</td>
+      <td>0.0695559</td>
+    </tr>
+    <tr>
+      <td>SUBTLEX_without_CD</td>
+      <td>13</td>
+      <td>22735</td>
+      <td>0.655953</td>
+      <td>0.653811</td>
+      <td>0.0116729</td>
+      <td>0.660942</td>
+      <td>56.812</td>
+      <td>7.33189e-27</td>
+      <td>5.81883e-27</td>
+      <td>0.00575156</td>
+      <td>0.00135842</td>
+      <td>2.2955e-05</td>
+      <td>0.00838278</td>
+      <td>0.00291713</td>
+      <td>0.00405773</td>
+    </tr>
+    <tr>
+      <td>wordfreq_without_CD</td>
+      <td>13</td>
+      <td>22735</td>
+      <td>0.662956</td>
+      <td>0.660802</td>
+      <td>0.0122669</td>
+      <td>0.668047</td>
+      <td>56.2565</td>
+      <td>1.01631e-24</td>
+      <td>5.72933e-25</td>
+      <td>0.00744056</td>
+      <td>0.00144726</td>
+      <td>2.73078e-07</td>
+      <td>0.00509946</td>
+      <td>0.00298689</td>
+      <td>0.0877698</td>
+    </tr>
+  </tbody>
+</table><h2>Коллинеарность</h2><p>На одинаковых словах корреляция log частоты с log SUBTLCD снизилась с 0.9881 до 0.8748. VIF частоты уменьшился примерно с 62 до 5.6, контекстного разнообразия — примерно с 59 до 5.7. Раздельные коэффициенты стало легче оценивать, но это не устраняет все проблемы интерпретации и не устанавливает причинность.</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>term</th>
+      <th>SUBTLEX_VIF</th>
+      <th>wordfreq_VIF</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>f</td>
+      <td>62.250</td>
+      <td>5.626</td>
+    </tr>
+    <tr>
+      <td>cd</td>
+      <td>59.258</td>
+      <td>5.674</td>
+    </tr>
+  </tbody>
+</table><h2>Гипотеза</h2><p>В компактной модели с wordfreq и SUBTLCD взаимодействие частоты с соседством положительно: коэффициент≈0.00718, HC3 p≈5.71×10⁻⁷. Взаимодействие известности с соседством ослабло: p≈0.0696. В 13-параметрической чувствительности без SUBTLCD соответствующие p≈2.73×10⁻⁷ и p≈0.0878.</p><p>Проверка 643 645 индивидуальных ответов 814 участников на 22 735 словах с эффектами «участник×сессия» и двухмерной кластеризацией по участнику и слову: частота×соседи p≈1.10×10⁻⁵, известность×соседи p≈0.250. В этой проверке зависимая переменная — индивидуальный log RT, а в основной — log среднего RT. Фиксированные эффекты относятся только к вспомогательной модели, не к числу 14.</p><p>Это не отменяет предыдущую чувствительность: в более гибкой модели с SUBTLEX частота×соседи не была значима после учёта известности×соседи. Здесь источник частоты проверен в компактной форме; аналогичная богатая форма с wordfreq не оценивалась. Поэтому нельзя заявлять универсально подтверждённый или причинный эффект. Различие между источниками и формами остаётся частью результата.</p>
+<h2>График</h2><img src="wordfreq_charts.png" style="width:100%"><p>Справа — HC3-интервалы по словам, не двухмерные интервалы индивидуальной проверки. Частота приведена к одинаковым единицам; известность и число соседей имеют прежние шкалы.</p><h2>Аудит данных</h2><pre>{
+  &quot;wordfreq_version&quot;: &quot;3.1.1&quot;,
+  &quot;input_n&quot;: 22789,
+  &quot;matched_n&quot;: 22735,
+  &quot;excluded_n&quot;: 54,
+  &quot;lookup&quot;: &quot;wordfreq en large; alphabetic single tokens; casefold; exact entry required and probability &gt;0.&quot;,
+  &quot;scale&quot;: &quot;wf_f = zipf_frequency - 3 = log10(frequency per million). Same scale as log10(SUBTLWF). Zero/unknown sentinel is excluded, not treated as an observed frequency.&quot;,
+  &quot;frequency_correlation&quot;: 0.8761947699009861,
+  &quot;subtlex_frequency_cd_correlation&quot;: 0.9880767657653019,
+  &quot;wordfreq_frequency_cd_correlation&quot;: 0.8747782707174179,
+  &quot;sources&quot;: &quot;https://github.com/rspeer/wordfreq ; mixed sources include SUBTLEX, so not an entirely independent corpus.&quot;,
+  &quot;input_sha256&quot;: &quot;39a0a3ab02f7d27c3b9d6e846270182d21bfb36ff99b54d370b42387b418cfba&quot;,
+  &quot;train_n&quot;: 18198,
+  &quot;test_n&quot;: 4537
+}</pre><h2>Индивидуальные ответы</h2><pre>{
+  &quot;model&quot;: &quot;subject-session FE, trial position, word covariates&quot;,
+  &quot;formula&quot;: &quot;y ~ f+l+aoa+p+n+dist+cd+f:n+p:n+I(f**2)+I(l**2)+I(aoa**2)+I(p**2)&quot;,
+  &quot;term&quot;: &quot;f:n&quot;,
+  &quot;n&quot;: 643645,
+  &quot;subjects&quot;: 814,
+  &quot;words&quot;: 22735,
+  &quot;fixed_effect_groups&quot;: 1628,
+  &quot;coefficient&quot;: 0.005275765984176592,
+  &quot;se_two_way&quot;: 0.0011922724232539107,
+  &quot;p_two_way&quot;: 1.0959751255408976e-05,
+  &quot;ci_low&quot;: 0.0029354709189912476,
+  &quot;ci_high&quot;: 0.007616061049361936,
+  &quot;se_subject_only&quot;: 0.0008028497874761497,
+  &quot;se_word_only&quot;: 0.0011658096384481644,
+  &quot;within_r2&quot;: 0.19512764510610037,
+  &quot;df_inference&quot;: 813,
+  &quot;note&quot;: &quot;Outcome is individual log RT, not log of word mean RT. R2 is trial-level within FE and is not comparable with word-level R2. Subject file is the identifier; documented duplicate/questionable files excluded. Two-way inclusion-exclusion covariance, subject-session FE degrees of freedom included.&quot;,
+  &quot;knownness_neighbor_coefficient&quot;: 0.0028761636919335623,
+  &quot;knownness_neighbor_se_two_way&quot;: 0.002499038347619717,
+  &quot;knownness_neighbor_p_two_way&quot;: 0.2501083879272705,
+  &quot;knownness_neighbor_ci_low&quot;: -0.002029164149736936,
+  &quot;knownness_neighbor_ci_high&quot;: 0.00778149153360406
+}</pre><p>Источники: <a href="https://github.com/rspeer/wordfreq">wordfreq, Robyn Speer</a>; <a href="https://elexicon.wustl.edu/">ELP</a>; <a href="https://doi.org/10.3758/s13428-018-1077-9">независимая известность</a>; <a href="https://github.com/dmbates/EnglishLexicon.jl">индивидуальные ответы и исправления</a>. Атрибуция wordfreq и его источников сохранена в комплекте. SUBTLEX — свободно доступные данные Marc Brysbaert и соавторов.</p></html>

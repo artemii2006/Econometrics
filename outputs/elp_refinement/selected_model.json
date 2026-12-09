@@ -1,0 +1,8 @@
+{
+  "name": "aoa_frequency_length",
+  "formula": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+bs(aoa,df=4):bs(Length,df=4)+f:n",
+  "n": 31008,
+  "train_n": 24785,
+  "test_n": 6223,
+  "term": "f:n"
+}

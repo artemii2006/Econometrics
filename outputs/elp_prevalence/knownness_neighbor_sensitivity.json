@@ -1,0 +1,18 @@
+{
+  "formula": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+bs(aoa,df=4):bs(Length,df=4)+f:n+bs(OLD,df=4)+bs(cd,df=4)+bs(pn,knots=(1,),lower_bound=0,upper_bound=4)+C(pos_group)+bs(prev,knots=(1,2),lower_bound=-2.6,upper_bound=2.6)+prev:n",
+  "n": 22789,
+  "r2": 0.6765024614289687,
+  "cv_r2": 0.6699464203734051,
+  "test_r2_log": 0.6824714553365954,
+  "test_mae_ms": 55.01870113281818,
+  "frequency_neighbors_coefficient": 0.002908109579168914,
+  "frequency_neighbors_se": 0.0016937842890358242,
+  "frequency_neighbors_p": 0.08599190662515417,
+  "frequency_neighbors_ci_low": -0.00041164662492108265,
+  "frequency_neighbors_ci_high": 0.006227865783258911,
+  "prevalence_neighbors_coefficient": 0.017070948932793702,
+  "prevalence_neighbors_se": 0.0031518704335310806,
+  "prevalence_neighbors_p": 6.090186416377129e-08,
+  "reset_2_3_HC3_p": 0.0098512101821633,
+  "note": "Exploratory additional check proposed after fitting additive prevalence controls; not a preregistered confirmation. Does frequency-neighbor interaction survive allowing independent knownness to modify the neighbor association?"
+}

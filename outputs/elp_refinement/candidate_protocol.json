@@ -1,0 +1,11 @@
+{
+  "selection": "Highest development 5-fold group CV R2, not RESET p-value. Old holdout already inspected in prior analysis, so reused holdout is not an independent confirmation.",
+  "forms": {
+    "previous": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+aoa+I(aoa**2)+f:n",
+    "nonlinear_aoa": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(aoa,df=4)+f:n",
+    "aoa_frequency": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+f:n",
+    "aoa_frequency_length": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+bs(aoa,df=4):bs(Length,df=4)+f:n",
+    "aoa_frequency_log_neighbors": "y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+f:logn"
+  },
+  "n": 31008
+}

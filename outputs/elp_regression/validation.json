@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "40,481 unique words; correct server header order; expected RT units and range",
+    "31,433 words matched to independent teaching export; RT, length, neighbors and available SUBTLEX frequencies match to rounding",
+    "35,508 complete cases; 7,118 held-out words; no approximate-family overlap",
+    "Full-rank and condition-number assertions on main design matrices",
+    "Finite validation metrics; nested in-sample R2 monotonic; positive finite HC3 errors"
+  ],
+  "source_sha256": "8b6721e548d20cba06fd040c0946734a276b0cf8802d2ca7327a3ac83edfc620"
+}

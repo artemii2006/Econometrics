@@ -1,0 +1,43 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                 target   R-squared:                       0.874
+Model:                            OLS   Adj. R-squared:                  0.874
+Method:                 Least Squares   F-statistic:                     1672.
+Date:                Tue, 08 Dec 2026   Prob (F-statistic):               0.00
+Time:                        10:57:59   Log-Likelihood:                -1948.4
+No. Observations:                4638   AIC:                             3937.
+Df Residuals:                    4618   BIC:                             4066.
+Df Model:                          19                                         
+Covariance Type:                  HC3                                         
+=========================================================================================================
+                                            coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------------------------
+const                                     3.4734      0.022    157.041      0.000       3.430       3.517
+num__log_pieces                          -0.7344      0.055    -13.414      0.000      -0.842      -0.627
+num__year_centered                        0.0243      0.006      3.943      0.000       0.012       0.036
+num__log_pieces_squared                   1.4948      0.049     30.534      0.000       1.399       1.591
+num__log_minifigures                      0.1133      0.007     15.977      0.000       0.099       0.127
+num__licensed                            -0.0206      0.032     -0.643      0.520      -0.083       0.042
+num__licensed_x_log_pieces                0.0319      0.032      0.992      0.321      -0.031       0.095
+num__missingindicator_log_minifigures    -0.0788      0.007    -11.726      0.000      -0.092      -0.066
+cat__Packaging_Box                       -0.1762      0.025     -7.184      0.000      -0.224      -0.128
+cat__Packaging_Box with backing card     -0.1706      0.035     -4.888      0.000      -0.239      -0.102
+cat__Packaging_Canister                  -0.7302      0.035    -21.036      0.000      -0.798      -0.662
+cat__Packaging_Foil pack                 -0.8870      0.037    -24.122      0.000      -0.959      -0.815
+cat__Packaging_Other                     -0.2014      0.167     -1.208      0.227      -0.528       0.125
+cat__Packaging_Plastic box               -0.3959      0.091     -4.363      0.000      -0.574      -0.218
+cat__Packaging_Plastic canister          -0.4461      0.059     -7.574      0.000      -0.562      -0.331
+cat__Packaging_Polybag                   -0.8049      0.045    -17.874      0.000      -0.893      -0.717
+cat__Packaging_Shrink-wrapped            -0.4585      0.162     -2.830      0.005      -0.776      -0.141
+cat__Packaging_Tub                        0.3659      0.256      1.427      0.154      -0.137       0.868
+cat__Packaging_{Not specified}            0.1879      0.048      3.892      0.000       0.093       0.282
+cat__Packaging_infrequent_sklearn        -0.6518      0.065    -10.001      0.000      -0.780      -0.524
+==============================================================================
+Omnibus:                      797.792   Durbin-Watson:                   1.056
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):             3863.570
+Skew:                           0.748   Prob(JB):                         0.00
+Kurtosis:                       7.214   Cond. No.                         61.2
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

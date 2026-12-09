@@ -1,0 +1,10 @@
+term,VIF
+Intercept,38.99193293320061
+C(category)[T.Blended Scotch Whisky],3.8044675441699107
+C(category)[T.Grain Scotch Whisky],1.5961956218329794
+C(category)[T.Single Grain Whisky],2.4992181613153743
+C(category)[T.Single Malt Scotch],5.341445971056026
+age_c,4.083669677521094
+I(age_c ** 2),3.7862065890910124
+score_c,1.1841699229230271
+abv_c,1.127949058097056

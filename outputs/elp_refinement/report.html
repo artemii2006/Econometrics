@@ -1,0 +1,206 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>ELP — доработка</title><style>body{font:16px/1.5 system-ui;max-width:1300px;margin:40px auto;padding:0 24px;color:#1c2936}table{border-collapse:collapse;font-size:12px}td,th{padding:7px;border:1px solid #ddd}pre{white-space:pre-wrap;background:#f3f5f7;padding:15px}</style><h1>ELP: доработка и проверка по участникам</h1><p><strong>Вывод:</strong> взаимодействие орфографического соседства с частотностью сохраняется после расширения контролей и в проверке на индивидуальных ответах с учётом участников. Новая модель даёт небольшое улучшение прогноза средних RT; проблему функциональной формы полностью устранить не удалось.</p>
+<h2>Спецификация и прогноз средних по словам</h2><p>Все пять кандидатов сравнивались на одних и тех же 31 008 словах. Включены частота, длина, число соседей, возраст усвоения, число слогов и морфем. Расширения: нелинейный возраст усвоения, его взаимодействия с частотой и длиной; альтернативная шкала соседства. Выбор по максимальному R² пятиблочной групповой CV внутри обучающей части, без отбора по p-value RESET. Лучший кандидат: 68 коэффициентов, нелинейные базисы и парные взаимодействия частоты, длины и возраста усвоения. Это обычная OLS по преобразованным признакам, но для короткой защиты сложнее базовой модели.</p><p>CV R² вырос с 0.5888 до 0.5908; результат на прежней отложенной части — с 0.6037 до 0.6079; MAE — с 59.76 до 59.44 мс. Старый holdout уже использовался ранее, поэтому его повторная оценка не является независимым подтверждением. Улучшение небольшое относительно вариации между CV-блоками.</p>
+<h2>Проверка по индивидуальным ответам</h2><p>Источник — документированная исправленная копия исходных файлов у Douglas Bates. Исключены шесть дублированных/сомнительных файлов по его списку. Идентификатор участника — файл; обе сессии принадлежат одному участнику. Не используются и не экспортируются даты рождения или другие демографические ответы.</p><p>Оставлены правильные ответы; применены опубликованные правила: RT 200–3000 мс, затем исключение наблюдений дальше 3 SD от среднего участника по оставшимся правильным ответам на слова и неслова. Затем отобраны слова основной аналитической подвыборки.</p><p>Получено 890 270 ответов, 814 участников, 31 008 слов. Модель использует ln индивидуального RT, фиксированные эффекты каждой пары «участник × сессия», линейный и квадратичный номер пробы внутри сессии, те же словесные признаки. Стандартные ошибки кластеризованы одновременно по участнику и слову. Применён within-расчёт с конечновыборочными поправками на поглощённые эффекты. Реализация проверена на синтетических данных: коэффициенты совпадают с явными индикаторами, двухмерная ковариация — со statsmodels.</p><p>Коэффициент f:n = 0.00702; двухмерная SE = 0.00110; 95% CI [0.00486; 0.00917]; p≈2.84×10⁻¹⁰. Частота f измерена в log10, n=число соседей/5. В рамках этой спецификации десятикратный рост частоты ослабляет преимущество пяти соседей примерно на 0.7% в логарифмической шкале. Здесь зависимая переменная — индивидуальный log RT, а в основной модели — log среднего RT; коэффициенты не обязаны совпадать.</p><p>Within R² индивидуальной модели = 0.168; его нельзя сравнивать напрямую с R² средних по словам. Новый анализ является проверкой на исходных ответах того же эксперимента, а не независимой репликацией на новых участниках.</p>
+<h2>Что остаётся нерешённым</h2><p>Расширенный RESET с HC3 (квадрат + куб предсказания) отвергает выбранную модель средних: p≈6.98×10⁻¹⁵. Более сложная форма повысила прогноз лишь немного и не устранила все систематические отклонения. Нельзя объявлять все предпосылки выполненными или считать кластерные ошибки исправлением функциональной формы. Устойчивый знак и значимость — исследовательский ассоциативный результат. Не наблюдаются все особенности слов; причинная интерпретация не обоснована.</p><p>Если курс требует строгого выполнения условной линейной спецификации, этот проект ещё нельзя называть окончательно завершённым. Если допускается обоснованное линейное приближение с прозрачной диагностикой, результаты пригодны для обсуждения. Продолжать бесконтрольно добавлять регрессоры ради p&gt;0.05 не следует.</p>
+<h2>Графики</h2><p>Слева — условные различия средних RT (интервалы HC3). Справа — коэффициенты взаимодействия: первые две модели используют log среднего RT, последняя — индивидуальный log RT и двухмерную кластеризацию; сравнение показывает направление, а не точное равенство параметров.</p><img src="refinement_charts.png" style="width:100%"><h2>Сравнение спецификаций</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>n</th>
+      <th>p</th>
+      <th>cv_r2</th>
+      <th>cv_fold_sd</th>
+      <th>coefficient</th>
+      <th>se_HC3</th>
+      <th>p_HC3</th>
+      <th>reset_2_3_p</th>
+      <th>selected_by_dev_cv</th>
+      <th>test_r2_log</th>
+      <th>test_mae_ms</th>
+      <th>r2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>previous</td>
+      <td>31008</td>
+      <td>34</td>
+      <td>0.588775</td>
+      <td>0.0121195</td>
+      <td>0.00762532</td>
+      <td>0.00135144</td>
+      <td>1.67743e-08</td>
+      <td>9.52755e-11</td>
+      <td>False</td>
+      <td>0.60366</td>
+      <td>59.7617</td>
+      <td>0.593798</td>
+    </tr>
+    <tr>
+      <td>nonlinear_aoa</td>
+      <td>31008</td>
+      <td>36</td>
+      <td>0.589306</td>
+      <td>0.0119422</td>
+      <td>0.00738676</td>
+      <td>0.00135289</td>
+      <td>4.76157e-08</td>
+      <td>2.92351e-09</td>
+      <td>False</td>
+      <td>0.60504</td>
+      <td>59.6704</td>
+      <td>0.594558</td>
+    </tr>
+    <tr>
+      <td>aoa_frequency</td>
+      <td>31008</td>
+      <td>52</td>
+      <td>0.589367</td>
+      <td>0.0122347</td>
+      <td>0.00744833</td>
+      <td>0.00135143</td>
+      <td>3.55874e-08</td>
+      <td>1.72521e-14</td>
+      <td>False</td>
+      <td>0.606383</td>
+      <td>59.557</td>
+      <td>0.59571</td>
+    </tr>
+    <tr>
+      <td>aoa_frequency_length</td>
+      <td>31008</td>
+      <td>68</td>
+      <td>0.590828</td>
+      <td>0.0120622</td>
+      <td>0.00833621</td>
+      <td>0.00135485</td>
+      <td>7.60855e-10</td>
+      <td>6.98246e-15</td>
+      <td>True</td>
+      <td>0.607948</td>
+      <td>59.4393</td>
+      <td>0.59804</td>
+    </tr>
+    <tr>
+      <td>aoa_frequency_log_neighbors</td>
+      <td>31008</td>
+      <td>52</td>
+      <td>0.590188</td>
+      <td>0.0123432</td>
+      <td>0.0109719</td>
+      <td>0.00120591</td>
+      <td>9.16687e-20</td>
+      <td>7.98272e-09</td>
+      <td>False</td>
+      <td>0.606802</td>
+      <td>59.4968</td>
+      <td>0.596358</td>
+    </tr>
+  </tbody>
+</table><h2>Условные различия соседства</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>frequency</th>
+      <th>percent</th>
+      <th>ci_low</th>
+      <th>ci_high</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>previous</td>
+      <td>0.1</td>
+      <td>-2.5276</td>
+      <td>-3.0755</td>
+      <td>-1.9767</td>
+    </tr>
+    <tr>
+      <td>previous</td>
+      <td>1.0</td>
+      <td>-1.7815</td>
+      <td>-2.2109</td>
+      <td>-1.3503</td>
+    </tr>
+    <tr>
+      <td>previous</td>
+      <td>10.0</td>
+      <td>-1.0297</td>
+      <td>-1.4785</td>
+      <td>-0.5789</td>
+    </tr>
+    <tr>
+      <td>previous</td>
+      <td>100.0</td>
+      <td>-0.2722</td>
+      <td>-0.8699</td>
+      <td>0.3292</td>
+    </tr>
+    <tr>
+      <td>aoa_frequency_length</td>
+      <td>0.1</td>
+      <td>-2.8983</td>
+      <td>-3.4527</td>
+      <td>-2.3407</td>
+    </tr>
+    <tr>
+      <td>aoa_frequency_length</td>
+      <td>1.0</td>
+      <td>-2.0855</td>
+      <td>-2.5205</td>
+      <td>-1.6485</td>
+    </tr>
+    <tr>
+      <td>aoa_frequency_length</td>
+      <td>10.0</td>
+      <td>-1.2658</td>
+      <td>-1.7169</td>
+      <td>-0.8127</td>
+    </tr>
+    <tr>
+      <td>aoa_frequency_length</td>
+      <td>100.0</td>
+      <td>-0.4393</td>
+      <td>-1.0367</td>
+      <td>0.1616</td>
+    </tr>
+  </tbody>
+</table><h2>Аудит индивидуальных ответов</h2><pre>{
+  &quot;source&quot;: &quot;https://github.com/dmbates/EnglishLexicon.jl&quot;,
+  &quot;source_zip_sha256&quot;: &quot;f57f793896d38ccec369f25157685c9879c14c81bed513b7e0a510552614b210&quot;,
+  &quot;skipped_files&quot;: [
+    &quot;793DATA.LDT&quot;,
+    &quot;9999.LDT&quot;,
+    &quot;Data1000.LDT&quot;,
+    &quot;Data1010.LDT&quot;,
+    &quot;Data1016.LDT&quot;,
+    &quot;Data999.LDT&quot;
+  ],
+  &quot;archive_files&quot;: 820,
+  &quot;parsed_trials&quot;: 2744582,
+  &quot;subjects_parsed&quot;: 814,
+  &quot;correct_trimmed_all_stimuli&quot;: 2293949,
+  &quot;duplicate_subject_word_rows&quot;: 0,
+  &quot;trials_model&quot;: 890270,
+  &quot;words_model&quot;: 31008,
+  &quot;subjects_model&quot;: 814,
+  &quot;fixed_effect_groups&quot;: 1628
+}</pre><h2>Оценка по индивидуальным ответам</h2><pre>{
+  &quot;model&quot;: &quot;subject-session FE, trial position, word covariates&quot;,
+  &quot;formula&quot;: &quot;y ~ bs(f,df=4)*bs(Length,df=4)+bs(n,knots=(1,),lower_bound=0,upper_bound=5)+NSyll+NMorph+bs(f,df=4)*bs(aoa,df=4)+bs(aoa,df=4):bs(Length,df=4)+f:n&quot;,
+  &quot;term&quot;: &quot;f:n&quot;,
+  &quot;n&quot;: 890270,
+  &quot;subjects&quot;: 814,
+  &quot;words&quot;: 31008,
+  &quot;fixed_effect_groups&quot;: 1628,
+  &quot;coefficient&quot;: 0.007015804978270268,
+  &quot;se_two_way&quot;: 0.0010984499833137998,
+  &quot;p_two_way&quot;: 2.8438681829020665e-10,
+  &quot;ci_low&quot;: 0.004859672684036416,
+  &quot;ci_high&quot;: 0.009171937272504121,
+  &quot;se_subject_only&quot;: 0.0008016411196758214,
+  &quot;se_word_only&quot;: 0.0010689353025883604,
+  &quot;within_r2&quot;: 0.16817449910352933,
+  &quot;df_inference&quot;: 813,
+  &quot;note&quot;: &quot;Outcome is individual log RT, not log of word mean RT. R2 is trial-level within FE and is not comparable with word-level R2. Subject file is the identifier; documented duplicate/questionable files excluded. Two-way inclusion-exclusion covariance, subject-session FE degrees of freedom included.&quot;
+}</pre><p>Источники: <a href="https://elexicon.wustl.edu/">ELP</a>; <a href="https://github.com/dmbates/EnglishLexicon.jl">копия и обработка исходных файлов</a>; <a href="https://github.com/dmbates/EnglishLexicon.jl/blob/main/Notes.md">известные ошибки исходных данных</a>; <a href="https://elexicon.wustl.edu/documents/userguide.pdf">публикация с правилами очистки RT</a>.</p></html>
